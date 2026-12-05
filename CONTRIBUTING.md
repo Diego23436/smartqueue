@@ -2,6 +2,63 @@
 
 Thank you for helping. Please read this page before you start working.
 
+## Set up your PC
+
+**Every member must do this once**, before their first commit.
+On Windows, run the commands in **Git Bash**.
+
+### 1. Install the tools
+
+| Tool           | Version | Where to get it                                   |
+|----------------|---------|---------------------------------------------------|
+| Git            | latest  | https://git-scm.com/downloads (includes Git Bash) |
+| Python         | 3.12    | https://www.python.org/downloads/                 |
+| Node.js        | 20      | https://nodejs.org/                               |
+| Docker Desktop | latest  | https://www.docker.com/products/docker-desktop/   |
+
+### 2. Install `make`
+
+Windows does not have `make` by default. Install it in Git Bash:
+
+```
+winget install --id ezwinports.make -e --source winget
+```
+
+Then **close and reopen Git Bash**, and check that it works:
+
+```
+make --version
+```
+
+### 3. Install the Git hooks
+
+Go to the project folder and run:
+
+```
+pip install pre-commit && \
+pre-commit install --hook-type pre-commit --hook-type commit-msg && \
+pre-commit run --all-files
+```
+
+- `pre-commit install` adds the hooks to your local Git. From now on,
+  every commit is checked automatically (code style, and the commit
+  message format described in part 2 below).
+- `pre-commit run --all-files` checks the whole project once.
+  The first run is slow because it downloads the tools.
+
+If a hook fails or fixes a file, look at the changes, run `git add` again,
+then commit again.
+
+To check that it works, this commit must be **refused**:
+
+```
+git commit --allow-empty -m "bad message"
+```
+
+> Only the project lead runs `pre-commit autoupdate`. It moves every tool
+> in `.pre-commit-config.yaml` to its latest version, and that change goes
+> in its own pull request.
+
 ## 1. Branch names
 
 Create one branch per ticket. Use this format:

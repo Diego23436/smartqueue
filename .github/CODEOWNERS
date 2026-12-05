@@ -1,0 +1,7 @@
+# For now the project lead owns everything.
+# Change these lines when the work is split between members.
+*                          @Diego23436
+/services/office-service/  @Diego23436
+/services/ticket-service/  @Diego23436
+/frontend/                 @Diego23436
+/.github/                  @Diego23436

@@ -1,0 +1,3 @@
+# Local SQLite database (Flask-SQLAlchemy puts it in instance/)
+local.db
+instance/

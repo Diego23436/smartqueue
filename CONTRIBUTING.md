@@ -17,12 +17,23 @@ If you are blocked at any step, tell me in the group. I am here to help.
 - **Node.js 20 LTS**: https://nodejs.org
 - **Docker Desktop**: https://www.docker.com (we need it later, in Sprint 3)
 
-### 2. Use Git Bash inside VS Code
+### 2. Setup your PC
+
+Install the dependencies for the frontend and backend:
+
+```bash
+winget install --id Git.Git -e --source winget && \
+winget install --id Microsoft.VisualStudioCode -e --source winget && \
+winget install --id Python.Python.3.12 -e --source winget && \
+winget install --id Nodejs.Nodejs -e --source winget
+```
+
+### 3. Use Git Bash inside VS Code
 
 In VS Code, press `Ctrl + Shift + P`, type **Terminal: Select Default Profile**, and choose **Git Bash**.
 Open a terminal with ``Ctrl + ` ``. All the commands below are typed in this terminal.
 
-### 3. Tell Git who you are
+### 4. Tell Git who you are
 
 Use the same name and email as your GitHub account. This puts your name on your commits, and the lecturer checks it.
 
@@ -33,7 +44,7 @@ git config --global init.defaultBranch main && \
 git config --global pull.rebase true
 ```
 
-### 4. Get the project (fresh copy)
+### 5. Get the project (fresh copy)
 
 The `main` branch was reset, so delete any old `smartqueue` folder on your PC first. Then:
 
@@ -47,7 +58,7 @@ code .
 `code .` opens the project in VS Code.
 The first time you push, a window asks you to log in to GitHub: click **Sign in with your browser**.
 
-### 5. Install `make` (needed for the Python services)
+### 6. Install `make` (needed for the Python services)
 
 ```bash
 winget install --id ezwinports.make -e --source winget

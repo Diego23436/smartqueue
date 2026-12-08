@@ -3,6 +3,7 @@
 from flask import Flask, jsonify
 from werkzeug.exceptions import HTTPException
 
+from . import models  # noqa: F401  # Register models for Flask-Migrate.
 from .config import Config
 from .extensions import db, migrate
 from .routes import bp

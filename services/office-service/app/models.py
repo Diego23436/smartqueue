@@ -28,3 +28,17 @@ class Counter(db.Model):
     is_active = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
 
     service = db.relationship("Service", back_populates="counters")
+
+
+class User(db.Model):
+    """An office staff account. Passwords are stored only as a hash."""
+
+    __tablename__ = "users"
+    __table_args__ = (db.CheckConstraint("role IN ('AGENT', 'ADMIN')", name="ck_users_role"),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    full_name = db.Column(db.String(120), nullable=False)
+    email = db.Column(db.String(255), unique=True, nullable=False)
+    password_hash = db.Column(db.String(255), nullable=False)
+    role = db.Column(db.String(10), nullable=False)
+    is_active = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())

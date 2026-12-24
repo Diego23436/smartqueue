@@ -19,7 +19,7 @@ a{color:#00224F}
 .btn:focus-visible{outline:3px solid #6C9BEA;outline-offset:3px}
 .b-served{background:#007A2E;color:#FFFFFF;min-height:64px;font-size:19px;padding:0 28px}
 .b-served:hover{background:#00692A}
-.b-absent{background:#FFFFFF;color:#9A3D00;border:2px solid #E7B990;min-height:64px;font-size:19px;padding:0 24px}
+.b-absent{background:#FFFFFF;color:#A3241A;border:2px solid #F3B8B2;min-height:64px;font-size:19px;padding:0 24px}
 .b-absent:hover{background:#FFF6EE}
 .b-call{width:100%;min-height:112px;background:#00224F;color:#FFFFFF;border-radius:20px;font-size:32px;letter-spacing:-0.01em;box-shadow:0 10px 24px rgba(0,34,79,.22)}
 .b-call:hover{background:#0B3A7A}
@@ -144,7 +144,7 @@ a{color:#00224F}
 <h2 id="calls-h" style="margin: 0; font-size: 18px; font-weight: 800; color: #00224F">My calls today</h2>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
 <span class="tn" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: #E3F4E8; color: #00611F; font-size: 13px; font-weight: 800"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Served today: {{servedCount}}</span>
-<span class="tn" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #FEF0E1; color: #9A3D00; font-size: 13px; font-weight: 800">Absent: {{absentCount}}</span>
+<span class="tn" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #FDECEA; color: #A3241A; font-size: 13px; font-weight: 800">Absent: {{absentCount}}</span>
 </div>
 </div>
 <div role="table" aria-label="My calls today">
@@ -249,7 +249,7 @@ class Component extends DCLogic {
       shown: Math.min(s.calls.length, 6),
       calls: s.calls.slice(0, 6).map(function (c) {
         var ok = c[2] === "Served";
-        return { num: c[0], at: self.t(c[1]), result: c[2], dur: c[3] + " min", isServed: ok, isAbsent: !ok, badge: ok ? "background: #E3F4E8; color: #00611F;" : "background: #FEF0E1; color: #9A3D00;" };
+        return { num: c[0], at: self.t(c[1]), result: c[2], dur: c[3] + " min", isServed: ok, isAbsent: !ok, badge: ok ? "background: #E3F4E8; color: #00611F;" : "background: #FDECEA; color: #A3241A;" };
       }),
       served: function () { self.close("Served"); },
       absent: function () { self.close("Absent"); },

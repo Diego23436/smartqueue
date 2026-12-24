@@ -1,14 +1,18 @@
 {
+  "version": "1.1",
   "project": "SmartQueue",
-  "version": "1.0",
   "sources": {
     "pdf": [
       "SmartQueue — UI mock-ups v1.0-selection.pdf",
-      "SmartQueue — UI mock-ups v1.0-selection (1).pdf"
+      "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf"
     ],
-    "html": "SmartQueue — UI mock-ups v1.0.html"
+    "html": [
+      "SmartQueue — UI mock-ups v1.0.html",
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.html"
+    ]
   },
-  "boards": 91,
+  "boards": 92,
   "note": "PNG = apparence. HTML = valeurs exactes.",
   "screens": [
     {
@@ -222,8 +226,8 @@
           "page": "visiteur/mobile/02-mon-ticket/page.png",
           "html": "html/visiteur/mobile/02-mon-ticket/page.html",
           "source": {
-            "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-            "page": 14
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 3
           },
           "sections": [
             {
@@ -247,8 +251,8 @@
               "state": "Almost your turn (2)",
               "label": "Bientôt votre tour (2 personnes)",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 15
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 4
               },
               "sections": [
                 {
@@ -268,8 +272,8 @@
               "state": "You are next (0)",
               "label": "Vous êtes le prochain",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 16
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 5
               },
               "sections": [
                 {
@@ -370,8 +374,8 @@
               "state": "Connection lost",
               "label": "Connexion perdue ou serveur indisponible",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 22
+                "html": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.html",
+                "note": "Image faite depuis le HTML : la police du PDF (page 6) est fausse."
               },
               "sections": [
                 {
@@ -429,8 +433,8 @@
               "state": "Telegram alert is on",
               "label": "Alerte Telegram activée",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 25
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 7
               },
               "sections": [
                 {
@@ -737,8 +741,8 @@
           "page": "agent/desktop/05-choisir-un-guichet/page.png",
           "html": "html/agent/desktop/05-choisir-un-guichet/page.html",
           "source": {
-            "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-            "page": 40
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 8
           },
           "sections": [
             {
@@ -758,8 +762,8 @@
               "state": "Loading",
               "label": "Chargement",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 41
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 9
               },
               "sections": [
                 {
@@ -775,8 +779,8 @@
               "state": "No active counter",
               "label": "État vide",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 42
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 10
               },
               "sections": [
                 {
@@ -818,8 +822,8 @@
           "page": "agent/desktop/06-poste-guichet/page.png",
           "html": "html/agent/desktop/06-poste-guichet/page.html",
           "source": {
-            "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-            "page": 43
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 11
           },
           "sections": [
             {
@@ -847,8 +851,8 @@
               "state": "No current ticket",
               "label": "Aucun ticket en cours",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 44
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 12
               },
               "sections": [
                 {
@@ -865,8 +869,8 @@
               "state": "No one waiting",
               "label": "Personne n'attend",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 45
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 13
               },
               "sections": [
                 {
@@ -883,8 +887,8 @@
               "state": "Calling",
               "label": "Appel en cours",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 46
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 14
               },
               "sections": [
                 {
@@ -901,8 +905,8 @@
               "state": "Error toast",
               "label": "Notification d'erreur",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 47
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 15
               },
               "sections": [
                 {
@@ -919,8 +923,8 @@
               "state": "Connection lost",
               "label": "Connexion perdue ou serveur indisponible",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 48
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 16
               },
               "sections": [
                 {
@@ -937,8 +941,8 @@
               "state": "Session expired",
               "label": "Session expirée",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 49
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 17
               },
               "sections": [
                 {
@@ -955,8 +959,8 @@
               "state": "Change counter with an open ticket",
               "label": "Changer de guichet avec un ticket ouvert",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-                "page": 50
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 18
               },
               "sections": [
                 {
@@ -981,8 +985,8 @@
           "page": "agent/tablette/06-poste-guichet/page.png",
           "html": "html/agent/tablette/06-poste-guichet/page.html",
           "source": {
-            "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-            "page": 51
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 19
           },
           "sections": [
             {
@@ -1041,8 +1045,8 @@
           "page": "admin/desktop/07-aujourd-hui/page.png",
           "html": "html/admin/desktop/07-aujourd-hui/page.html",
           "source": {
-            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-            "page": 1
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 20
           },
           "sections": [
             {
@@ -1070,8 +1074,8 @@
               "state": "Loading",
               "label": "Chargement",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-                "page": 2
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 21
               },
               "sections": [
                 {
@@ -1087,8 +1091,8 @@
               "state": "Start of day",
               "label": "Début de journée",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-                "page": 3
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 22
               },
               "sections": [
                 {
@@ -1104,8 +1108,8 @@
               "state": "Error",
               "label": "Erreur",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-                "page": 4
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 23
               },
               "sections": [
                 {
@@ -1323,8 +1327,8 @@
           "page": "admin/desktop/09-guichets/page.png",
           "html": "html/admin/desktop/09-guichets/page.html",
           "source": {
-            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-            "page": 14
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 24
           },
           "sections": [
             {
@@ -1372,19 +1376,36 @@
               ]
             },
             {
+              "file": "admin/desktop/09-guichets/page-erreur-serveur.png",
+              "html": "html/admin/desktop/09-guichets/page-erreur-serveur.html",
+              "boardTitle": "AD3 · Error toast",
+              "state": "Error toast",
+              "label": "Erreur du serveur",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 25
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/09-guichets/sections/erreur-serveur-01-notification-erreur.png",
+                  "description": "Notification « Service unavailable, please try again »"
+                }
+              ]
+            },
+            {
               "file": "admin/desktop/09-guichets/page-formulaire-erreur.png",
               "html": "html/admin/desktop/09-guichets/page-formulaire-erreur.html",
               "boardTitle": "AD3 · Form error",
               "state": "Form error",
-              "label": "Notification d'erreur du serveur (le titre dit « Form error »)",
+              "label": "Erreur dans le formulaire",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-                "page": 17
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 26
               },
               "sections": [
                 {
-                  "file": "admin/desktop/09-guichets/sections/formulaire-erreur-01-notification-erreur.png",
-                  "description": "Notification « Service unavailable, please try again »"
+                  "file": "admin/desktop/09-guichets/sections/formulaire-erreur-01-champs-en-erreur.png",
+                  "description": "Champ « Name » en erreur : « This name is already used. »"
                 }
               ]
             },
@@ -1868,8 +1889,8 @@
           "page": "affichage/tv/14-ecran-salle-attente/page.png",
           "html": "html/affichage/tv/14-ecran-salle-attente/page.html",
           "source": {
-            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-            "page": 36
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 28
           },
           "sections": [
             {
@@ -1897,8 +1918,8 @@
               "state": "Starting (loading)",
               "label": "Démarrage",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-                "page": 35
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 27
               },
               "sections": [
                 {
@@ -1914,8 +1935,8 @@
               "state": "No call yet today",
               "label": "Aucun appel aujourd'hui",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-                "page": 37
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 29
               },
               "sections": [
                 {
@@ -1935,8 +1956,8 @@
               "state": "Reconnecting",
               "label": "Reconnexion",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-                "page": 38
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 30
               },
               "sections": [
                 {
@@ -2224,7 +2245,7 @@
       "boardTitle": "00 · Foundations & components",
       "html": "html/components/fondations.html",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2269,7 +2290,7 @@
       "description": "Palette officielle avec les codes",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2282,7 +2303,7 @@
       "description": "Tailles et graisses de texte",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2295,7 +2316,7 @@
       "description": "Tous les boutons et leurs états",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2318,7 +2339,7 @@
       "description": "Badges de statut",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2336,7 +2357,7 @@
       "description": "Carte de ticket, état « Waiting »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2351,7 +2372,7 @@
       "description": "Carte de ticket, état « Almost your turn »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2366,7 +2387,7 @@
       "description": "Carte de ticket, état « It's your turn! »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2381,7 +2402,7 @@
       "description": "Carte de ticket, état « Served »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2396,7 +2417,7 @@
       "description": "Carte de ticket, état « Absent »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2411,7 +2432,7 @@
       "description": "Carte de ticket, état « Cancelled »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2426,7 +2447,7 @@
       "description": "Carte d'un service",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2441,7 +2462,7 @@
       "description": "Champs de formulaire, normal et en erreur",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2460,7 +2481,7 @@
       "description": "Tuile de chiffre du jour",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2475,7 +2496,7 @@
       "description": "Notifications de succès et d'erreur",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2493,7 +2514,7 @@
       "description": "Bandeau de connexion perdue",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2511,7 +2532,7 @@
       "description": "Squelette de chargement",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2533,7 +2554,7 @@
       "description": "Dialogue de confirmation",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2553,7 +2574,7 @@
       "description": "État vide avec une action",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2575,7 +2596,7 @@
       "description": "Blocs de l'écran TV, à 40 %",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
         "page": [
           1,
           2
@@ -2606,8 +2627,8 @@
       "description": "En-tête de la page ticket avec « Live »",
       "boardTitle": "V2 · Waiting",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-        "page": 14
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "page": 3
       },
       "usedBy": [
         "02-mon-ticket"
@@ -2618,8 +2639,8 @@
       "description": "Barre agent avant le choix du guichet",
       "boardTitle": "A1 · Choose my counter",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-        "page": 40
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "page": 8
       },
       "usedBy": [
         "05-choisir-un-guichet"
@@ -2630,8 +2651,8 @@
       "description": "Grand bouton « Call next » actif",
       "boardTitle": "A2 · No current ticket",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-        "page": 44
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "page": 12
       },
       "usedBy": [
         "06-poste-guichet"
@@ -2642,8 +2663,8 @@
       "description": "Barre agent, version tablette",
       "boardTitle": "A2 · Counter workspace — tablet 1024",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
-        "page": 51
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "page": 19
       },
       "usedBy": [
         "06-poste-guichet"
@@ -2694,8 +2715,8 @@
       "description": "Grand bloc de l'appel en cours, TV",
       "boardTitle": "D1 · Waiting-room display — new call",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-        "page": 36
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "page": 28
       },
       "usedBy": [
         "14-ecran-salle-attente"
@@ -2706,8 +2727,8 @@
       "description": "Une ligne d'appel récent, TV",
       "boardTitle": "D1 · Waiting-room display — new call",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-        "page": 36
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "page": 28
       },
       "usedBy": [
         "14-ecran-salle-attente"

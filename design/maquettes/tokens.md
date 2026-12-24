@@ -1,7 +1,7 @@
 # Tokens de design
 
 Un token est une valeur de design partagée : une couleur, une taille, une marge.
-Les valeurs viennent du HTML des maquettes. « à confirmer » veut dire que le choix n'est pas sûr.
+Version 1.1 des maquettes. Les valeurs viennent du HTML. « à confirmer » veut dire que le choix n'est pas sûr.
 
 ## Couleurs principales
 
@@ -11,14 +11,16 @@ Les valeurs viennent du HTML des maquettes. « à confirmer » veut dire que le 
 | Navy 700 | `#0B3A7A` | survol |
 | Navy 50 | `#E6ECF5` | état en attente, panneaux clairs |
 | Green 600 | `#00902F` | marque, grand texte et décoration seulement |
-| Green 700 | `#007A2E` | « go », appelé, petit texte sur blanc |
+| Green 700 | `#007A2E` | « go », appelé, petit texte sur blanc, vert de la TV |
 | Green 50 | `#E3F4E8` | servi |
 | Ink | `#172033` | texte |
 | Slate | `#5E6878` | texte secondaire |
 | Line | `#DDE2EA` | bordures |
 | Mist | `#F3F5F8` | fond |
-| Red | `#B42318` | danger, absent, erreurs |
-| Red clair | `#FDECEA` | fond des erreurs |
+| Red | `#B42318` | danger, erreurs, boutons de danger |
+| Red clair | `#FDECEA` | fond des erreurs et du badge « Absent » |
+| Red texte | `#A3241A` | texte « Absent » sur `#FDECEA` |
+| Red bordure | `#F3B8B2` | bordure du bouton « Absent » |
 | Amber 50 | `#FDF0D2` | bandeau de connexion |
 | Texte sur Amber | `#6B4300` | texte du bandeau de connexion |
 | Focus | `#6C9BEA` | contour au clavier |
@@ -34,10 +36,12 @@ Ces couleurs ne sont pas sur la planche officielle. Leur usage est à confirmer.
 | `#C9D0DB` | bordure des boutons et des champs |
 | `#9FB0CC` | texte clair sur fond navy, points de la file |
 | `#E4E8EE` | bouton désactivé |
-| `#FEF0E1` et `#9A3D00` | fond et texte « Absent » dans l'écran agent. La planche officielle utilise le rouge. |
+| `#FEF0E1` et `#9A3D00` | icône du message « Create a service first. », écran 09. Plus jamais pour « Absent ». |
+| `#E58A3A` | part « Absent » dans les barres de l'écran 07 (à confirmer : le statut est rouge partout ailleurs) |
+| `#8A97AD` | numéro d'un guichet occupé |
+| `#F6F8FB` | fond d'un guichet occupé |
 | `#3DBE63` et `#5FD283` | verts du logo sur fond navy |
 | `#00183A` | fond de l'écran TV |
-| `#00752A` | vert de l'écran TV. Proche de Green 700. |
 | `#7FDC9C` | guichets des appels récents, TV |
 | `#FFD58A` | texte « Reconnecting… », TV |
 
@@ -61,9 +65,9 @@ Ces couleurs ne sont pas sur la planche officielle. Leur usage est à confirmer.
 
 | Élément | Planche officielle | Écran 14 |
 |---|---|---|
-| Numéro du ticket | 260 px | 250 px (à confirmer) |
+| Numéro du ticket | 250 px | 250 px |
 | Guichet | 120 px | 120 px |
-| Plus petit texte | 32 px | 26 px (à confirmer) |
+| Plus petit texte | 32 px | 32 px. Reste à corriger : les heures des appels récents font 24 px |
 
 ## Tailles des boutons et des zones tactiles
 
@@ -71,9 +75,20 @@ Ces couleurs ne sont pas sur la planche officielle. Leur usage est à confirmer.
 |---|---|---|
 | Bouton visiteur | 52 px | 52 ou 54 px |
 | Bouton personnel | 44 px | 34 à 52 px |
-| « Call next » | 88 px | 112 px sur ordinateur, 96 px sur tablette (à confirmer) |
-| Zone tactile sur téléphone | 48 px au minimum | « Cancel my ticket » fait 44 px (à confirmer) |
+| « Call next » | 112 px sur ordinateur, 96 px sur tablette | 112 px et 96 px |
+| Lien secondaire visiteur, comme « Cancel my ticket » | 48 px au minimum | 48 px |
+| Zone tactile sur téléphone | 48 px au minimum | 48 px ou plus |
 | Champ de formulaire | 46 px | 46 px ou plus |
+
+## Guichet occupé (« In use »)
+
+| Élément | Valeur |
+|---|---|
+| Bordure | `1px dashed #DDE2EA` |
+| Fond | `#F6F8FB` |
+| Numéro | fond `#8A97AD` |
+| Texte | « In use · <nom> » en `#6B4300` |
+| Clic | impossible |
 
 ## Coins arrondis
 

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>AD5 — QR code</title>
+<script src="../../../assets/composants.js"></script>
+<script src="../../../assets/support.js"></script>
+<link rel="stylesheet" href="../../../assets/jetbrains-mono.css">
+<link rel="stylesheet" href="../../../assets/plus-jakarta-sans.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F3F5F8}
+*{box-sizing:border-box}
+a{color:#00224F}
+.card{background:#FFFFFF;border:1px solid #DDE2EA;border-radius:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;border-radius:12px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;border:0}
+.btn:focus-visible{outline:3px solid #6C9BEA;outline-offset:2px}
+.b1{background:#00224F;color:#FFFFFF}
+.b1:hover{background:#0B3A7A;color:#FFFFFF}
+.b2{background:#FFFFFF;color:#172033;border:1px solid #C9D0DB}
+.b2:hover{background:#F6F8FB;color:#172033}
+.side{width:248px;flex:none;display:flex}
+@media (max-width:900px){.side{display:none}}
+.cols{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.tip{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#3E4A5E}
+.tip i{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#E6ECF5;color:#00224F;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;flex:none}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; background: #F3F5F8; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; color: #172033; position: relative">
+<div class="side"><dc-import name="AdminSidebar" active="qr" hint-size="248px,100%"></dc-import></div>
+
+<main style="flex: 1; min-width: 0; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1240px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; color: #00224F">QR code</h1>
+<p style="margin: 0; font-size: 15px; color: #5E6878">The code visitors scan at the entrance to take a ticket.</p>
+</div>
+
+<div class="cols">
+<section class="card" aria-label="QR code preview" style="padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div style="width: 100%; max-width: 340px; aspect-ratio: 1 / 1; padding: 18px; border-radius: 20px; border: 1px solid #DDE2EA; background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,34,79,.08)">
+<svg sc-camel-view-box="-2 -2 33 33" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="QR code that opens the visitor page"><path d="{{qr}}" fill="#00224F"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center">
+<b style="font-size: 16px; color: #00224F">Clinique Espoir, Bonamoussadi</b>
+<span style="font-size: 13px; color: #5E6878">Opens the “Choose a service” page</span>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<label for="qr-url" style="font-size: 14px; font-weight: 700">Link it opens</label>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<input id="qr-url" class="mono" type="text" readonly="" value="https://smartqueue.example/" style="flex: 1 1 260px; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #C9D0DB; border-radius: 12px; background: #F6F8FB; font-size: 15px; color: #172033">
+<button type="button" class="btn b2" sc-camel-on-click="{{copy}}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>{{copyLabel}}</button>
+</div>
+<p style="margin: 0; padding: 14px 16px; border-radius: 12px; background: #F1F5FB; font-size: 15px; color: #172033">Print this poster and place it at the entrance. Visitors scan it to take a ticket.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px">
+<a class="btn b1" href="../../../admin/desktop/12-affiche-qr/page.html"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>Print poster</a>
+<button type="button" class="btn b2"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5M12 15V3"></path></svg>Download image (PNG)</button>
+</div>
+</section>
+
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #00224F">Before you put it up</h2>
+<div class="tip"><i>1</i><span>Scan it with your own phone. It should open the page where visitors choose a service.</span></div>
+<div class="tip"><i>2</i><span>Place it at eye level, where people stop when they come in, with good light.</span></div>
+<div class="tip"><i>3</i><span>Put one poster at each entrance. The code is the same for all of them.</span></div>
+</section>
+</div>
+</div>
+</main>
+
+<sc-if value="{{copied}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 14px; border-radius: 14px; background: #1A2333; color: #FFFFFF; box-shadow: 0 14px 34px rgba(0,20,48,.28)">
+<span style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: #00902F; align-items: center; justify-content: center"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span style="font-size: 14px; font-weight: 600">Link copied.</span>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { copied: false }; }
+  qrPath() {
+    var N = 29, m = [], i, j, seed = 20261109;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    for (i = 0; i < N; i++) { m.push([]); for (j = 0; j < N; j++) m[i].push(-1); }
+    function finder(r, c) {
+      for (var a = -1; a <= 7; a++) for (var b = -1; b <= 7; b++) {
+        var y = r + a, x = c + b; if (y < 0 || x < 0 || y >= N || x >= N) continue;
+        var on = (a >= 0 && a <= 6 && (b === 0 || b === 6)) || (b >= 0 && b <= 6 && (a === 0 || a === 6)) || (a >= 2 && a <= 4 && b >= 2 && b <= 4);
+        m[y][x] = on ? 1 : 0;
+      }
+    }
+    finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+    for (i = 8; i < N - 8; i++) { m[6][i] = i % 2 === 0 ? 1 : 0; m[i][6] = i % 2 === 0 ? 1 : 0; }
+    for (i = -2; i <= 2; i++) for (j = -2; j <= 2; j++) { var on = Math.max(Math.abs(i), Math.abs(j)) !== 1; m[22 + i][22 + j] = on ? 1 : 0; }
+    m[N - 8][8] = 1;
+    var d = "";
+    for (i = 0; i < N; i++) for (j = 0; j < N; j++) {
+      var v = m[i][j]; if (v === -1) v = rnd() < 0.48 ? 1 : 0;
+      if (v === 1) d += "M" + j + " " + i + "h1v1h-1z";
+    }
+    return d;
+  }
+  renderVals() {
+    var self = this;
+    if (!this._qr) this._qr = this.qrPath();
+    return {
+      qr: this._qr,
+      copied: this.state.copied, copyLabel: this.state.copied ? "Copied" : "Copy",
+      copy: function () { self.setState({ copied: true }); setTimeout(function () { self.setState({ copied: false }); }, 2200); }
+    };
+  }
+}
+</script>
+
+
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>V2 — Telegram alert</title>
+<script src="../../../assets/composants.js"></script>
+<script src="../../../assets/support.js"></script>
+<link rel="stylesheet" href="../../../assets/plus-jakarta-sans.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.tn{font-variant-numeric:tabular-nums}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:14px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none}
+.big:focus-visible{outline:3px solid #6C9BEA;outline-offset:2px}
+.st{display:flex;align-items:center;gap:12px;font-size:15px}
+.st i{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#E6ECF5;color:#00224F;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;flex:none}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; display: flex; flex-direction: column; background: #F3F5F8; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.45; color: #172033; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 8px; padding: 12px 18px; background: #FFFFFF; border-bottom: 1px solid #DDE2EA">
+<svg width="30" height="25" sc-camel-view-box="0 0 68 56" aria-hidden="true"><path d="M8 42C3 33 10 20 27 12 42 5 57 5 63 10" fill="none" stroke="#00902F" stroke-width="5" stroke-linecap="round"></path><g transform="rotate(-16 34 30)"><path d="M12 18h44a3 3 0 0 1 3 3v6a4 4 0 0 0 0 8v6a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3v-6a4 4 0 0 0 0-8v-6a3 3 0 0 1 3-3z" fill="#00224F"></path><path d="M20 25h14" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"></path><path d="M20 32h26M20 37h18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></g><path d="M62 23c4 9-5 21-24 28-14 5-26 3-30-1" fill="none" stroke="#00902F" stroke-width="5" stroke-linecap="round"></path></svg>
+<span style="flex: 1; font-size: 13px; font-weight: 700; color: #00224F">Clinique Espoir, Bonamoussadi</span>
+</header>
+<main aria-hidden="true" style="flex: 1; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<section style="background: #FFFFFF; border: 1px solid #DDE2EA; border-radius: 22px; padding: 18px 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span style="height: 28px; padding: 0 12px; border-radius: 999px; background: #E6ECF5; color: #00224F; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center">Waiting</span>
+<b class="tn" style="font-size: 80px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: #00224F; margin-top: 18px">C-014</b>
+<span style="font-size: 15px; color: #3E4A5E">Consultation · Taken at 08:42</span>
+</section>
+</main>
+
+<div style="position: absolute; inset: 0; background: rgba(10,20,40,.55)"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="tg-t" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 10px 20px 26px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 -12px 32px rgba(0,0,0,.18)">
+<span style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #C9D0DB"></span>
+<div style="display: flex; align-items: flex-start; gap: 14px">
+<span style="display: inline-flex; width: 52px; height: 52px; border-radius: 16px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center; flex: none"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"></path><path d="M22 2 11 13"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="tg-t" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800; color: #00224F">Get a message when 3 people remain</h2>
+<p style="margin: 0; font-size: 14px; color: #3E4A5E">Useful if you step out. Telegram sends one message to your phone.</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #F3F5F8">
+<span class="st"><i>1</i>Tap <b>Open Telegram</b> below.</span>
+<span class="st"><i>2</i>In Telegram, press <b>Start</b>.</span>
+<span class="st"><i>3</i>Come back here. You will see “Telegram alert is on”.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a class="big" href="../../../visiteur/mobile/02-mon-ticket/page-telegram-active.html" style="background: #00224F; color: #FFFFFF"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Open Telegram</a>
+<a class="big" href="../../../visiteur/mobile/02-mon-ticket/page.html" style="color: #3E4A5E; font-size: 15px; font-weight: 700; min-height: 48px">Not now</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:360,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+
+
+</body></html>

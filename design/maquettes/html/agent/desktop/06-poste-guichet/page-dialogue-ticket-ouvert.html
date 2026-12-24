@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>A2 · Open ticket guard — — Counter workspace</title>
+<script src="../../../assets/composants.js"></script>
+<script src="../../../assets/support.js"></script>
+<link rel="stylesheet" href="../../../assets/plus-jakarta-sans.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F3F5F8}
+*{box-sizing:border-box}
+a{color:#00224F}
+.tn{font-variant-numeric:tabular-nums}
+.card{background:#FFFFFF;border:1px solid #DDE2EA;border-radius:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:800;border-radius:14px;cursor:pointer;border:0;text-decoration:none;white-space:nowrap}
+.btn:focus-visible{outline:3px solid #6C9BEA;outline-offset:3px}
+.b-served{background:#007A2E;color:#FFFFFF;min-height:64px;font-size:19px;padding:0 28px}
+.b-served:hover{background:#00692A}
+.b-absent{background:#FFFFFF;color:#A3241A;border:2px solid #F3B8B2;min-height:64px;font-size:19px;padding:0 24px}
+.b-absent:hover{background:#FFF6EE}
+.b-call{width:100%;min-height:112px;background:#00224F;color:#FFFFFF;border-radius:20px;font-size:32px;letter-spacing:-0.01em;box-shadow:0 10px 24px rgba(0,34,79,.22)}
+.b-call:hover{background:#0B3A7A}
+.b-call[disabled]{background:#E4E8EE;color:#5E6878;box-shadow:none;cursor:not-allowed}
+.b-ghost{background:#FFFFFF;color:#172033;border:1px solid #C9D0DB;min-height:40px;padding:0 14px;font-size:14px;font-weight:700;border-radius:10px}
+.b-ghost:hover{background:#F6F8FB}
+.spin{width:30px;height:30px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#FFFFFF;animation:sqspin .8s linear infinite}
+.spin-s{width:14px;height:14px;border-radius:50%;border:2px solid rgba(107,65,0,.3);border-top-color:#6B4100;animation:sqspin .8s linear infinite;flex:none}
+@keyframes sqspin{to{transform:rotate(360deg)}}
+.seg{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;border:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.th,.tr{display:grid;grid-template-columns:minmax(90px,1fr) minmax(90px,1fr) minmax(110px,1.2fr) minmax(80px,.8fr);align-items:center;gap:12px;padding:0 24px}
+.th{min-height:40px;background:#F6F8FB;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5E6878}
+.tr{min-height:52px;border-top:1px solid #ECEFF3;font-size:14px}
+.live{width:8px;height:8px;border-radius:50%;background:#00902F;animation:sqlive 1.6s ease-out infinite}
+@keyframes sqlive{0%{box-shadow:0 0 0 0 rgba(0,144,47,.5)}100%{box-shadow:0 0 0 8px rgba(0,144,47,0)}}
+.pop{animation:sqpop .45s ease-out}
+@keyframes sqpop{0%{transform:scale(.92);opacity:.2}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F3F5F8; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; color: #172033; position: relative">
+
+<sc-if value="{{showBanner}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 36px; padding: 6px 16px; background: #FFF1D6; border-bottom: 1px solid #F0C987; color: #6B4100; font-size: 14px; font-weight: 700"><span class="spin-s"></span>Connection problem. Trying again…</div>
+</sc-if>
+
+<dc-import name="AgentTopbar" hint-size="100%,72px"></dc-import>
+
+<main style="width: 100%; max-width: 1320px; margin: 0 auto; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 24px">
+<div class="grid">
+
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<section class="card" aria-labelledby="cur-h" style="padding: 26px 30px 30px; min-height: 330px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="cur-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5E6878">Current ticket</h2>
+<sc-if value="{{hasCurrent}}" hint-placeholder-val="{{ true }}">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: #E6ECF5; color: #00224F; font-size: 12px; font-weight: 800"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"></path><path d="M16 9a3 3 0 0 1 0 6"></path></svg>Called</span>
+</sc-if>
+</div>
+
+<sc-if value="{{hasCurrent}}" hint-placeholder-val="{{ true }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<b class="tn" style="font-size: 120px; line-height: .95; font-weight: 800; letter-spacing: -0.045em; color: #00224F">{{curNum}}</b>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 15px; color: #3E4A5E">
+<span style="display: inline-flex; align-items: center; gap: 8px"><i style="display: inline-flex; width: 24px; height: 24px; border-radius: 7px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 800">C</i>Consultation</span>
+<span class="tn">Taken at {{curTaken}}</span>
+<span class="tn">Called at {{curAt}}</span>
+<span class="tn" style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; background: #F3F5F8; border: 1px solid #DDE2EA; color: #172033; font-weight: 700"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{curAgo}}</span>
+</div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto">
+<button type="button" class="btn b-served" sc-camel-on-click="{{served}}" style="flex: 2 1 240px"><svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Served</button>
+<button type="button" class="btn b-absent" sc-camel-on-click="{{absent}}" style="flex: 1 1 180px"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="m17 8 5 5M22 8l-5 5"></path></svg>Absent</button>
+</div>
+</sc-if>
+
+<sc-if value="{{noCurrent}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 24px 0; border: 1px dashed #C9D0DB; border-radius: 16px; background: #FAFBFC">
+<span style="display: inline-flex; width: 64px; height: 64px; border-radius: 18px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg></span>
+<b style="font-size: 22px; color: #00224F">{{emptyTitle}}</b>
+<span style="font-size: 15px; color: #5E6878">{{emptySub}}</span>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{canCall}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="btn b-call" sc-camel-on-click="{{callNext}}"><svg width="34" height="34" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"></path><path d="M16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12"></path></svg>Call next<span class="tn" style="font-size: 17px; font-weight: 600; color: #B9C7DD">{{nextNum}}</span></button>
+</sc-if>
+<sc-if value="{{isCalling}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="btn b-call" disabled="" aria-busy="true" style="background: #0B3A7A; color: #FFFFFF; cursor: progress"><span class="spin"></span>Calling…</button>
+</sc-if>
+<sc-if value="{{isBlocked}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" class="btn b-call" disabled="" aria-describedby="call-hint"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Call next</button>
+<span id="call-hint" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600; color: #3E4A5E"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>Close the current ticket first.</span>
+</div>
+</sc-if>
+<sc-if value="{{isQueueEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" class="btn b-call" disabled="" aria-describedby="call-hint2">Call next</button>
+<span id="call-hint2" style="text-align: center; font-size: 14px; font-weight: 600; color: #3E4A5E">No one is waiting.</span>
+</div>
+</sc-if>
+</div>
+
+<aside class="card" aria-labelledby="q-h" style="padding: 22px 0 0; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 22px">
+<h2 id="q-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5E6878">Queue</h2>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #00611F"><span class="live"></span>Live</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 10px 22px 18px">
+<b class="tn" style="font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: #00224F">{{waiting}}</b>
+<span style="font-size: 16px; font-weight: 600; color: #3E4A5E">waiting for<br>Consultation</span>
+</div>
+<div style="border-top: 1px solid #ECEFF3; padding: 14px 22px 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5E6878">Next in line</div>
+<sc-if value="{{hasQueue}}" hint-placeholder-val="{{ true }}">
+<ol style="list-style: none; margin: 0; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{nextList}}" as="n" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; {{n.bg}}">
+<span class="tn" style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: #FFFFFF; border: 1px solid #DDE2EA; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #3E4A5E; flex: none">{{n.pos}}</span>
+<b class="tn" style="font-size: 22px; font-weight: 800; letter-spacing: -0.01em; color: #00224F">{{n.num}}</b>
+<span class="tn" style="margin-left: auto; text-align: right; font-size: 12px; line-height: 1.35; color: #5E6878">Taken {{n.taken}}<br>waiting {{n.wait}}</span>
+</li>
+</sc-for>
+</ol>
+</sc-if>
+<sc-if value="{{noQueue}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 8px 22px 18px; font-size: 14px; color: #5E6878">No one is waiting.</p>
+</sc-if>
+<div style="margin-top: 4px; border-top: 1px solid #ECEFF3; padding: 14px 22px 18px; background: #FAFBFC; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5E6878">Other services</span>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #3E4A5E">Pharmacy</span><b class="tn">3 waiting</b></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #3E4A5E">Laboratory</span><b class="tn">2 waiting</b></div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span style="color: #3E4A5E">Cashier</span><span style="display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 6px; background: #ECEFF3; color: #3E4A5E; font-size: 12px; font-weight: 700"><svg width="11" height="11" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>Closed</span></div>
+</div>
+</aside>
+</div>
+
+<section class="card" aria-labelledby="calls-h" style="overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px">
+<h2 id="calls-h" style="margin: 0; font-size: 18px; font-weight: 800; color: #00224F">My calls today</h2>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span class="tn" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: #E3F4E8; color: #00611F; font-size: 13px; font-weight: 800"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Served today: {{servedCount}}</span>
+<span class="tn" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #FDECEA; color: #A3241A; font-size: 13px; font-weight: 800">Absent: {{absentCount}}</span>
+</div>
+</div>
+<div role="table" aria-label="My calls today">
+<div role="row" class="th"><span role="columnheader">Number</span><span role="columnheader">Called at</span><span role="columnheader">Result</span><span role="columnheader">Duration</span></div>
+<sc-for list="{{calls}}" as="c" hint-placeholder-count="5">
+<div role="row" class="tr">
+<b role="cell" class="tn" style="font-size: 15px; color: #00224F">{{c.num}}</b>
+<span role="cell" class="tn" style="color: #3E4A5E">{{c.at}}</span>
+<span role="cell"><span style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 800; {{c.badge}}"><sc-if value="{{c.isServed}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if><sc-if value="{{c.isAbsent}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></sc-if>{{c.result}}</span></span>
+<span role="cell" class="tn" style="color: #3E4A5E">{{c.dur}}</span>
+</div>
+</sc-for>
+</div>
+<div style="border-top: 1px solid #ECEFF3; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #5E6878">
+<span class="tn">Showing the last {{shown}} calls</span>
+<button type="button" class="btn b-ghost">Show all calls</button>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px dashed #C9D0DB">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5E6878">Screen states (mock-up) — the buttons above also work</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{states}}" as="st" hint-placeholder-count="7">
+<button type="button" class="seg" sc-camel-on-click="{{st.pick}}" style="{{st.style}}">{{st.label}}</button>
+</sc-for>
+</div>
+</div>
+</main>
+
+<sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="position: absolute; right: 24px; bottom: 24px; width: min(400px, calc(100% - 48px)); display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 14px 16px; border-radius: 14px; background: #1A2333; color: #FFFFFF; box-shadow: 0 14px 34px rgba(0,20,48,.28)">
+<span style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: #B42318; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">Could not call the next ticket</b><span style="font-size: 14px; color: #C9D2E0">Service unavailable, please try again</span></span>
+<button type="button" sc-camel-on-click="{{closeToast}}" aria-label="Close message" style="display: inline-flex; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #C9D2E0; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{showExpired}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(0,20,48,.55); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div role="alertdialog" aria-labelledby="exp-h" style="width: 100%; max-width: 420px; background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; box-shadow: 0 24px 60px rgba(0,20,48,.35)">
+<span style="display: inline-flex; width: 60px; height: 60px; border-radius: 18px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+<h2 id="exp-h" style="margin: 0; font-size: 20px; font-weight: 800; color: #00224F">Your session has ended.</h2>
+<p style="margin: 0; font-size: 15px; color: #3E4A5E">Please log in again. Sessions last 8 hours.</p>
+<a class="btn" href="../../../personnel/desktop/04-connexion/page.html" style="margin-top: 8px; width: 100%; min-height: 52px; background: #00224F; color: #FFFFFF; font-size: 16px">Log in again</a>
+</div>
+</div>
+</sc-if>
+<div style="position: absolute; inset: 0; background: rgba(10,22,44,.55); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div role="dialog" aria-modal="true" style="width: 100%; max-width: 480px; background: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 60px rgba(0,20,48,.35)">
+<span style="display: inline-flex; width: 52px; height: 52px; border-radius: 14px; background: #FDF0D2; color: #6B4300; align-items: center; justify-content: center"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 0 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 0 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></svg></span><h2 style="margin: 0; font-size: 22px; font-weight: 800; color: #00224F">Ticket C-014 is still open</h2><p style="margin: 0; font-size: 15px; color: #3E4A5E">Mark it <b>Served</b> or <b>Absent</b> before you change counter or log out. Otherwise the visitor stays called with no one to serve them.</p><div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap"><a class="btn b2" href="../../../agent/desktop/06-poste-guichet/page.html">Back to my ticket</a></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;open&quot;,&quot;idle&quot;,&quot;empty&quot;,&quot;calling&quot;,&quot;error&quot;,&quot;offline&quot;,&quot;expired&quot;],&quot;default&quot;:&quot;open&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.preset((props && props.state) || "open");
+  }
+  baseQueue() {
+    return [["C-015", 531], ["C-016", 533], ["C-017", 538], ["C-018", 542], ["C-019", 544], ["C-020", 546]];
+  }
+  baseCalls() {
+    return [["C-013", 541, "Served", 4], ["C-012", 535, "Served", 6], ["C-010", 534, "Absent", 1], ["C-009", 527, "Served", 7], ["C-008", 521, "Served", 5]];
+  }
+  preset(p) {
+    var s = { preset: p, clock: 547, queue: this.baseQueue(), calls: this.baseCalls(), served: 18, absentN: 2, cur: { num: "C-014", at: 545, taken: 522 }, busy: false, toast: false, banner: false, expired: false };
+    if (p === "idle") { s.cur = null; }
+    if (p === "empty") { s.cur = null; s.queue = []; }
+    if (p === "calling") { s.cur = null; s.busy = true; }
+    if (p === "error") { s.cur = null; s.toast = true; }
+    if (p === "offline") { s.banner = true; }
+    if (p === "expired") { s.expired = true; }
+    return s;
+  }
+  t(m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm; }
+  close(result) {
+    var s = this.state; if (!s.cur) return;
+    var clock = Math.max(s.clock, s.cur.at + (result === "Served" ? 5 : 1));
+    var calls = [[s.cur.num, s.cur.at, result, clock - s.cur.at]].concat(s.calls);
+    this.setState({ cur: null, clock: clock, calls: calls, served: s.served + (result === "Served" ? 1 : 0), absentN: s.absentN + (result === "Absent" ? 1 : 0) });
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var hasCur = !!s.cur;
+    var q = s.queue;
+    var labels = [["open", "Ticket open"], ["idle", "No ticket, people waiting"], ["empty", "Queue empty"], ["calling", "Calling…"], ["error", "Error toast"], ["offline", "Connection problem"], ["expired", "Session expired"]];
+    return {
+      showBanner: s.banner, showToast: s.toast, showExpired: s.expired,
+      hasCurrent: hasCur, noCurrent: !hasCur,
+      curNum: hasCur ? s.cur.num : "", curAt: hasCur ? self.t(s.cur.at) : "", curTaken: hasCur ? self.t(s.cur.taken) : "",
+      curAgo: hasCur ? (s.clock - s.cur.at <= 0 ? "Just now" : (s.clock - s.cur.at) + " min ago") : "",
+      emptyTitle: s.busy ? "Calling the next visitor…" : "No ticket in progress",
+      emptySub: q.length ? "Press Call next to call " + q[0][0] + "." : "The queue is empty. New tickets will appear here.",
+      canCall: !hasCur && !s.busy && q.length > 0,
+      isCalling: !hasCur && s.busy,
+      isBlocked: hasCur,
+      isQueueEmpty: !hasCur && !s.busy && q.length === 0,
+      nextNum: q.length ? "· " + q[0][0] : "",
+      waiting: q.length,
+      hasQueue: q.length > 0, noQueue: q.length === 0,
+      nextList: q.slice(0, 3).map(function (x, i) {
+        return { pos: i + 1, num: x[0], taken: self.t(x[1]), wait: (s.clock - x[1]) + " min", bg: i === 0 ? "background: #F1F5FB;" : "" };
+      }),
+      servedCount: s.served, absentCount: s.absentN,
+      shown: Math.min(s.calls.length, 6),
+      calls: s.calls.slice(0, 6).map(function (c) {
+        var ok = c[2] === "Served";
+        return { num: c[0], at: self.t(c[1]), result: c[2], dur: c[3] + " min", isServed: ok, isAbsent: !ok, badge: ok ? "background: #E3F4E8; color: #00611F;" : "background: #FDECEA; color: #A3241A;" };
+      }),
+      served: function () { self.close("Served"); },
+      absent: function () { self.close("Absent"); },
+      closeToast: function () { self.setState({ toast: false }); },
+      callNext: function () {
+        if (self.state.cur || self.state.busy || !self.state.queue.length) return;
+        self.setState({ busy: true, toast: false });
+        setTimeout(function () {
+          var st = self.state, qq = st.queue.slice(), n = qq.shift(), clock = st.clock + 1;
+          self.setState({ busy: false, queue: qq, clock: clock, cur: { num: n[0], at: clock, taken: n[1] } });
+        }, 800);
+      },
+      states: labels.map(function (l) {
+        return { label: l[1], style: l[0] === s.preset ? "background: #00224F; color: #FFFFFF;" : "background: #E4E8EE; color: #3E4A5E;", pick: function () { self.setState(self.preset(l[0])); } };
+      })
+    };
+  }
+}
+</script>
+
+
+</body></html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>AD1 — Today</title>
+<script src="../../../assets/composants.js"></script>
+<script src="../../../assets/support.js"></script>
+<link rel="stylesheet" href="../../../assets/plus-jakarta-sans.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F3F5F8}
+*{box-sizing:border-box}
+a{color:#00224F}
+.tn{font-variant-numeric:tabular-nums}
+.card{background:#FFFFFF;border:1px solid #DDE2EA;border-radius:16px}
+.tile{background:#FFFFFF;border:1px solid #DDE2EA;border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ico{display:inline-flex;width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:focus-visible{outline:3px solid #6C9BEA;outline-offset:2px}
+.b2{background:#FFFFFF;color:#172033;border:1px solid #C9D0DB}
+.b2:hover{background:#F6F8FB;color:#172033}
+.seg{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;border:0;cursor:pointer}
+.side{width:248px;flex:none;display:flex}
+@media (max-width:900px){.side{display:none}}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{height:42px;padding:0 16px;background:#F6F8FB;text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5E6878;white-space:nowrap;border-bottom:1px solid #ECEFF3}
+td{height:56px;padding:0 16px;border-bottom:1px solid #ECEFF3;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800}
+.sk{background:linear-gradient(90deg,#E4E8EE 0%,#EEF1F5 50%,#E4E8EE 100%);background-size:200% 100%;animation:sqsh 1.4s ease-in-out infinite;border-radius:8px}
+@keyframes sqsh{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.live{width:8px;height:8px;border-radius:50%;background:#00902F;animation:sqlive 1.6s ease-out infinite}
+@keyframes sqlive{0%{box-shadow:0 0 0 0 rgba(0,144,47,.5)}100%{box-shadow:0 0 0 8px rgba(0,144,47,0)}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; background: #F3F5F8; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; color: #172033">
+<div class="side"><dc-import name="AdminSidebar" active="today" hint-size="248px,100%"></dc-import></div>
+
+<main style="flex: 1; min-width: 0; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1240px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5E6878">Monday 9 November 2026</span>
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; color: #00224F">Today</h1>
+<p style="margin: 0; font-size: 15px; color: #5E6878">Live figures for all services of Clinique Espoir.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span class="tn" style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE2EA; font-size: 13px; color: #3E4A5E"><span class="live"></span>Updated 09:12 · every 30 s</span>
+<a class="btn b2" href="../../../affichage/tv/14-ecran-salle-attente/page.html"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>Open display screen</a>
+</div>
+</div>
+
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: #FDECEA; border: 1px solid #F3B8B2; color: #7A1A12">
+<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 9px; background: #B42318; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 15px">Could not load today's figures.</b><span style="font-size: 14px">Service unavailable, please try again</span></span>
+<button type="button" class="btn" sc-camel-on-click="{{retry}}" style="background: #B42318; color: #FFFFFF; border: 0">Try again</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+<sc-for list="{{five}}" as="f" hint-placeholder-count="5"><div class="tile"><div class="sk" style="width: 34px; height: 34px; border-radius: 10px"></div><div class="sk" style="width: 60%; height: 12px; margin-top: 6px"></div><div class="sk" style="width: 45%; height: 30px"></div></div></sc-for>
+</div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px"><div class="sk" style="width: 180px; height: 18px"></div><div class="sk" style="height: 42px"></div><div class="sk" style="height: 42px"></div><div class="sk" style="height: 42px"></div><div class="sk" style="height: 42px"></div></div>
+</sc-if>
+
+<sc-if value="{{showTiles}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="5">
+<div class="tile">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #3E4A5E">{{t.label}}</span>
+<span class="ico" style="{{t.iconStyle}}">
+<sc-if value="{{t.isTaken}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></svg></sc-if>
+<sc-if value="{{t.isServed}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+<sc-if value="{{t.isWaiting}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg></sc-if>
+<sc-if value="{{t.isAvg}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></sc-if>
+<sc-if value="{{t.isAbsent}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="m17 8 5 5M22 8l-5 5"></path></svg></sc-if>
+</span>
+</div>
+<b class="tn" style="font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; color: #00224F">{{t.value}}<span style="font-size: 16px; font-weight: 700; color: #5E6878; letter-spacing: 0">{{t.unit}}</span></b>
+<span class="tn" style="font-size: 13px; color: #5E6878">{{t.sub}}</span>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="border-style: dashed; border-color: #C9D0DB; padding: 48px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span style="display: inline-flex; width: 64px; height: 64px; border-radius: 18px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"></path></svg></span>
+<b style="font-size: 18px; color: #00224F">No ticket yet today.</b>
+<span style="font-size: 15px; color: #5E6878">Figures will appear here as soon as the first visitor takes a ticket.</span>
+<a class="btn b2" href="../../../admin/desktop/11-qr-code/page.html" style="margin-top: 6px">Print the QR poster</a>
+</div>
+</sc-if>
+
+<sc-if value="{{showTables}}" hint-placeholder-val="{{ true }}">
+<section class="card" aria-labelledby="svc-h" style="overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 20px">
+<h2 id="svc-h" style="margin: 0; font-size: 17px; font-weight: 800; color: #00224F">By service</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3E4A5E">
+<span style="display: inline-flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #00902F"></i>Served</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #00224F"></i>Waiting</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #B42318"></i>Absent</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #B7C0CD"></i>Cancelled</span>
+</div>
+</div>
+<div class="tw">
+<sc-raw-table>
+<sc-raw-thead><sc-raw-tr><sc-raw-th>Service</sc-raw-th><sc-raw-th>Status</sc-raw-th><sc-raw-th style="min-width: 160px">Tickets today</sc-raw-th><sc-raw-th class="r">Waiting now</sc-raw-th><sc-raw-th class="r">Served</sc-raw-th><sc-raw-th class="r">Absent</sc-raw-th><sc-raw-th class="r">Cancelled</sc-raw-th><sc-raw-th class="r">Avg. wait</sc-raw-th><sc-raw-th class="r">Avg. service</sc-raw-th></sc-raw-tr></sc-raw-thead>
+<sc-raw-tbody>
+<sc-for list="{{services}}" as="s" hint-placeholder-count="4">
+<sc-raw-tr>
+<sc-raw-td><span style="display: inline-flex; align-items: center; gap: 10px"><i style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center; font-style: normal; font-size: 13px; font-weight: 800">{{s.prefix}}</i><b>{{s.name}}</b></span></sc-raw-td>
+<sc-raw-td><span class="badge" style="{{s.badge}}"><sc-if value="{{s.open}}" hint-placeholder-val="{{ true }}"><span style="width: 7px; height: 7px; border-radius: 50%; background: #00902F"></span></sc-if><sc-if value="{{s.closed}}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></sc-if>{{s.status}}</span></sc-raw-td>
+<sc-raw-td><div style="display: flex; align-items: center; gap: 10px"><b class="tn" style="width: 26px">{{s.taken}}</b><div role="img" aria-label="{{s.aria}}" style="flex: 1; display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #ECEFF3; min-width: 100px"><span style="width: {{s.wS}}; background: #00902F"></span><span style="width: {{s.wW}}; background: #00224F"></span><span style="width: {{s.wA}}; background: #B42318"></span><span style="width: {{s.wC}}; background: #B7C0CD"></span></div></div></sc-raw-td>
+<sc-raw-td class="r tn"><b style="color: #00224F">{{s.waiting}}</b></sc-raw-td>
+<sc-raw-td class="r tn">{{s.served}}</sc-raw-td>
+<sc-raw-td class="r tn">{{s.absent}}</sc-raw-td>
+<sc-raw-td class="r tn">{{s.cancelled}}</sc-raw-td>
+<sc-raw-td class="r tn">{{s.avgWait}} min</sc-raw-td>
+<sc-raw-td class="r tn">{{s.avgSvc}} min</sc-raw-td>
+</sc-raw-tr>
+</sc-for>
+</sc-raw-tbody>
+</sc-raw-table>
+</div>
+</section>
+
+<section class="card" aria-labelledby="ctr-h" style="overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px">
+<h2 id="ctr-h" style="margin: 0; font-size: 17px; font-weight: 800; color: #00224F">By counter</h2>
+<a href="../../../admin/desktop/09-guichets/page.html" style="font-size: 14px; font-weight: 700">Manage counters</a>
+</div>
+<div class="tw">
+<sc-raw-table>
+<sc-raw-thead><sc-raw-tr><sc-raw-th>Counter</sc-raw-th><sc-raw-th>Service</sc-raw-th><sc-raw-th>Agent now</sc-raw-th><sc-raw-th class="r">Served today</sc-raw-th></sc-raw-tr></sc-raw-thead>
+<sc-raw-tbody>
+<sc-for list="{{counters}}" as="c" hint-placeholder-count="5">
+<sc-raw-tr>
+<sc-raw-td><span style="display: inline-flex; align-items: center; gap: 10px"><span style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: #00224F; color: #FFFFFF; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{c.n}}</span><b>{{c.name}}</b></span></sc-raw-td>
+<sc-raw-td style="color: #3E4A5E">{{c.service}}</sc-raw-td>
+<sc-raw-td><sc-if value="{{c.hasAgent}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: #E3F4E8; color: #00611F; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">{{c.init}}</span>{{c.agent}}</span></sc-if><sc-if value="{{c.noAgent}}" hint-placeholder-val="{{ false }}"><span style="color: #5E6878">Not in use</span></sc-if></sc-raw-td>
+<sc-raw-td class="r tn"><b>{{c.served}}</b></sc-raw-td>
+</sc-raw-tr>
+</sc-for>
+</sc-raw-tbody>
+</sc-raw-table>
+</div>
+</section>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px dashed #C9D0DB">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5E6878">Screen states (mock-up)</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{states}}" as="st" hint-placeholder-count="4">
+<button type="button" class="seg" sc-camel-on-click="{{st.pick}}" style="{{st.style}}">{{st.label}}</button>
+</sc-for>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;normal&quot;,&quot;loading&quot;,&quot;start&quot;,&quot;error&quot;],&quot;default&quot;:&quot;normal&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1260}}">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { st: null }; }
+  renderVals() {
+    var self = this;
+    var st = this.state.st || this.props.state || "normal";
+    var zero = st === "start", err = st === "error";
+    var svc = [
+      ["C", "Consultation", true, 64, 6, 51, 4, 3, 14, 6],
+      ["P", "Pharmacy", true, 41, 3, 36, 1, 1, 9, 4],
+      ["L", "Laboratory", true, 22, 2, 18, 1, 1, 11, 7],
+      ["K", "Cashier", false, 30, 0, 29, 0, 1, 5, 3]
+    ];
+    function pct(a, b) { return b ? (a / b * 100).toFixed(1) + "%" : "0%"; }
+    var tiles = [
+      ["taken", "Tickets taken", "157", "", "Since opening at 07:30", "background: #E6ECF5; color: #00224F;"],
+      ["served", "Served", "134", "", "85% of tickets taken", "background: #E3F4E8; color: #00611F;"],
+      ["waiting", "Waiting now", "11", "", "In 3 open services", "background: #E6ECF5; color: #00224F;"],
+      ["avg", "Average wait", "11", " min", "All services together", "background: #E6ECF5; color: #00224F;"],
+      ["absent", "Absent", "6", "", "4% of calls", "background: #FDECEA; color: #A3241A;"]
+    ];
+    var labels = [["normal", "Normal day"], ["loading", "Loading"], ["start", "Start of day"], ["error", "Error"]];
+    return {
+      isLoading: st === "loading", isError: err, isStart: zero,
+      showTiles: st !== "loading", showTables: st === "normal" || err,
+      five: [1, 2, 3, 4, 5],
+      tiles: tiles.map(function (t) {
+        return { label: t[1], value: zero ? "0" : (err ? "—" : t[2]), unit: (zero || err) ? (t[0] === "avg" && zero ? " min" : "") : t[3], sub: zero ? "No ticket yet" : (err ? "Not available" : t[4]), iconStyle: t[5],
+          isTaken: t[0] === "taken", isServed: t[0] === "served", isWaiting: t[0] === "waiting", isAvg: t[0] === "avg", isAbsent: t[0] === "absent" };
+      }),
+      services: svc.map(function (s) {
+        return { prefix: s[0], name: s[1], open: s[2], closed: !s[2], status: s[2] ? "Open" : "Closed",
+          badge: s[2] ? "background: #E3F4E8; color: #00611F;" : "background: #ECEFF3; color: #3E4A5E;",
+          taken: s[3], waiting: s[4], served: s[5], absent: s[6], cancelled: s[7], avgWait: s[8], avgSvc: s[9],
+          wS: pct(s[5], s[3]), wW: pct(s[4], s[3]), wA: pct(s[6], s[3]), wC: pct(s[7], s[3]),
+          aria: s[5] + " served, " + s[4] + " waiting, " + s[6] + " absent, " + s[7] + " cancelled" };
+      }),
+      counters: [
+        ["1", "Counter 1", "Consultation", "Tchoupo Arnaud", "TA", 33],
+        ["2", "Counter 2", "Consultation", "Mbah Clarisse", "MC", 18],
+        ["3", "Counter 3", "Pharmacy", "Ngono Brenda", "NB", 36],
+        ["4", "Counter 4", "Laboratory", "", "", 18],
+        ["5", "Counter 5", "Cashier", "", "", 29]
+      ].map(function (c) { return { n: c[0], name: c[1], service: c[2], agent: c[3], init: c[4], hasAgent: !!c[3], noAgent: !c[3], served: c[5] }; }),
+      retry: function () { self.setState({ st: "normal" }); },
+      states: labels.map(function (l) {
+        return { label: l[1], style: l[0] === st ? "background: #00224F; color: #FFFFFF;" : "background: #E4E8EE; color: #3E4A5E;", pick: function () { self.setState({ st: l[0] }); } };
+      })
+    };
+  }
+}
+</script>
+
+
+</body></html>

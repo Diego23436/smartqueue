@@ -1,0 +1,2757 @@
+{
+  "version": "1.3",
+  "project": "SmartQueue",
+  "sources": {
+    "pdf": [
+      "SmartQueue — UI mock-ups v1.0-selection.pdf",
+      "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.3.pdf"
+    ],
+    "html": [
+      "SmartQueue — UI mock-ups v1.0.html",
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.html",
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.html",
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.3.html"
+    ]
+  },
+  "boards": 92,
+  "note": "PNG = apparence. HTML = valeurs exactes.",
+  "screens": [
+    {
+      "id": "01-choisir-un-service",
+      "name": "Choisir un service",
+      "designCode": "V1",
+      "suggestedUrls": [
+        "/"
+      ],
+      "versions": [
+        {
+          "area": "visiteur",
+          "device": "mobile",
+          "designSize": {
+            "width": 360,
+            "height": 800
+          },
+          "imageScale": 2,
+          "boardTitle": "V1 · Choose a service",
+          "page": "visiteur/mobile/01-choisir-un-service/page.png",
+          "html": "html/visiteur/mobile/01-choisir-un-service/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+            "page": 5
+          },
+          "sections": [
+            {
+              "file": "visiteur/mobile/01-choisir-un-service/sections/01-liste-services.png",
+              "description": "Titre et liste des services (ouverts et fermés)"
+            },
+            {
+              "file": "visiteur/mobile/01-choisir-un-service/sections/02-bandeau-conseil.png",
+              "description": "Bandeau conseil avec le lien « Privacy and terms »"
+            }
+          ],
+          "variants": [
+            {
+              "file": "visiteur/mobile/01-choisir-un-service/page-confirmation.png",
+              "html": "html/visiteur/mobile/01-choisir-un-service/page-confirmation.html",
+              "boardTitle": "V1 · Confirm sheet",
+              "state": "Confirm sheet",
+              "label": "Confirmation avant de prendre le ticket",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 6
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/01-choisir-un-service/sections/confirmation-01-panneau-confirmation.png",
+                  "description": "Panneau « Take a ticket for Consultation? » avec ses deux boutons"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/01-choisir-un-service/page-en-cours.png",
+              "html": "html/visiteur/mobile/01-choisir-un-service/page-en-cours.html",
+              "boardTitle": "V1 · Taking a ticket",
+              "state": "Taking a ticket",
+              "label": "Prise du ticket en cours",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 7
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/01-choisir-un-service/sections/en-cours-01-panneau-en-cours.png",
+                  "description": "Panneau pendant la prise du ticket, bouton « Taking your ticket… »"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/01-choisir-un-service/page-chargement.png",
+              "html": "html/visiteur/mobile/01-choisir-un-service/page-chargement.html",
+              "boardTitle": "V1 · Loading",
+              "state": "Loading",
+              "label": "Chargement",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 8
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/01-choisir-un-service/sections/chargement-01-squelette-liste.png",
+                  "description": "Liste des services en chargement"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/01-choisir-un-service/page-vide.png",
+              "html": "html/visiteur/mobile/01-choisir-un-service/page-vide.html",
+              "boardTitle": "V1 · No open service",
+              "state": "No open service",
+              "label": "État vide",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 9
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/01-choisir-un-service/sections/vide-01-message-aucun-service.png",
+                  "description": "Message « No service is open right now. »"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/01-choisir-un-service/page-erreur-service-ferme.png",
+              "html": "html/visiteur/mobile/01-choisir-un-service/page-erreur-service-ferme.html",
+              "boardTitle": "V1 · Service just closed",
+              "state": "Service just closed",
+              "label": "Le service vient de fermer",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 10
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/01-choisir-un-service/sections/erreur-service-ferme-01-alerte-service-ferme.png",
+                  "description": "Alerte rouge et service passe en « Closed »"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/01-choisir-un-service/page-hors-ligne.png",
+              "html": "html/visiteur/mobile/01-choisir-un-service/page-hors-ligne.html",
+              "boardTitle": "V1 · Server unavailable",
+              "state": "Server unavailable",
+              "label": "Connexion perdue ou serveur indisponible",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 11
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/01-choisir-un-service/sections/hors-ligne-01-bandeau-connexion.png",
+                  "description": "Bandeau de connexion et en-tête décalé"
+                },
+                {
+                  "file": "visiteur/mobile/01-choisir-un-service/sections/hors-ligne-02-message-indisponible.png",
+                  "description": "Message « Service unavailable, please try again. » et bouton « Try again »"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/01-choisir-un-service/page-deja-un-ticket.png",
+              "html": "html/visiteur/mobile/01-choisir-un-service/page-deja-un-ticket.html",
+              "boardTitle": "V1 · You already have a ticket",
+              "state": "You already have a ticket",
+              "label": "Le visiteur a déjà un ticket",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 12
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/01-choisir-un-service/sections/deja-un-ticket-01-message-deja-un-ticket.png",
+                  "description": "Message « You already have a ticket. » et bouton « Go to my ticket »"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/01-choisir-un-service/page-trop-de-tentatives.png",
+              "html": "html/visiteur/mobile/01-choisir-un-service/page-trop-de-tentatives.html",
+              "boardTitle": "V1 · Too many tries",
+              "state": "Too many tries",
+              "label": "Trop de tentatives",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 13
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/01-choisir-un-service/sections/trop-de-tentatives-01-message-trop-de-tentatives.png",
+                  "description": "Message « Please wait a moment. » et bouton avec compte à rebours"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "Toucher un service → panneau de confirmation → 02",
+        "« Go to my ticket » → 02",
+        "Lien du bas « Privacy and terms » → 15"
+      ],
+      "components": [
+        "components/en-tete-visiteur.png",
+        "components/carte-service.png",
+        "components/bandeau-connexion.png",
+        "components/squelette-chargement.png",
+        "components/etat-vide.png",
+        "components/boutons.png"
+      ]
+    },
+    {
+      "id": "02-mon-ticket",
+      "name": "Mon ticket",
+      "designCode": "V2",
+      "suggestedUrls": [
+        "/t/:token"
+      ],
+      "versions": [
+        {
+          "area": "visiteur",
+          "device": "mobile",
+          "designSize": {
+            "width": 360,
+            "height": 800
+          },
+          "imageScale": 2,
+          "boardTitle": "V2 · Waiting",
+          "page": "visiteur/mobile/02-mon-ticket/page.png",
+          "html": "html/visiteur/mobile/02-mon-ticket/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 3
+          },
+          "sections": [
+            {
+              "file": "visiteur/mobile/02-mon-ticket/sections/01-carte-ticket.png",
+              "description": "Carte du ticket en attente : numéro, position, attente estimée"
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/sections/02-bandeau-conseil.png",
+              "description": "Bandeau « You can step out. »"
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/sections/03-boutons-action.png",
+              "description": "Alerte Telegram, annulation et rappel de favori"
+            }
+          ],
+          "variants": [
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-bientot.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-bientot.html",
+              "boardTitle": "V2 · Almost your turn (2)",
+              "state": "Almost your turn (2)",
+              "label": "Bientôt votre tour (2 personnes)",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 4
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/bientot-01-carte-ticket-bientot.png",
+                  "description": "Carte du ticket quand il reste 2 personnes"
+                },
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/bientot-02-alerte-telegram-active.png",
+                  "description": "Ligne « Telegram alert is on »"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-suivant.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-suivant.html",
+              "boardTitle": "V2 · You are next (0)",
+              "state": "You are next (0)",
+              "label": "Vous êtes le prochain",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 5
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/suivant-01-carte-ticket-suivant.png",
+                  "description": "Carte du ticket « You are next »"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-appele.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-appele.html",
+              "boardTitle": "V2 · Called",
+              "state": "Called",
+              "label": "Ticket appelé",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 17
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/appele-01-annonce-guichet.png",
+                  "description": "Annonce « It's your turn! » et guichet à rejoindre"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-servi.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-servi.html",
+              "boardTitle": "V2 · Served",
+              "state": "Served",
+              "label": "Ticket servi",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 18
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/servi-01-carte-servi.png",
+                  "description": "Carte « Served » et heures du passage"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-absent.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-absent.html",
+              "boardTitle": "V2 · Absent",
+              "state": "Absent",
+              "label": "Visiteur absent",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 19
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/absent-01-carte-absent.png",
+                  "description": "Carte « Absent », consigne et heures"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-annule.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-annule.html",
+              "boardTitle": "V2 · Cancelled",
+              "state": "Cancelled",
+              "label": "Ticket annulé",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 20
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/annule-01-carte-annule.png",
+                  "description": "Carte « Cancelled » et heures"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-chargement.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-chargement.html",
+              "boardTitle": "V2 · Loading",
+              "state": "Loading",
+              "label": "Chargement",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 21
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/chargement-01-squelette-ticket.png",
+                  "description": "Carte du ticket en chargement"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-hors-ligne.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-hors-ligne.html",
+              "boardTitle": "V2 · Connection lost",
+              "state": "Connection lost",
+              "label": "Connexion perdue ou serveur indisponible",
+              "source": {
+                "html": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.html",
+                "note": "Image faite depuis le HTML : la police du PDF (page 6) est fausse."
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/hors-ligne-01-bandeau-et-entete.png",
+                  "description": "Bandeau de connexion et mention « Paused »"
+                },
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/hors-ligne-02-carte-ticket-figee.png",
+                  "description": "Dernières données gardées avec « Last updated 08:57 »"
+                },
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/hors-ligne-03-bandeau-conseil.png",
+                  "description": "Bandeau « Your ticket is safe. »"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-dialogue-annulation.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-dialogue-annulation.html",
+              "boardTitle": "V2 · Cancel confirmation",
+              "state": "Cancel confirmation",
+              "label": "Dialogue d'annulation",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 23
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/dialogue-annulation-01-dialogue-annulation.png",
+                  "description": "Dialogue « Cancel ticket C-014? »"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-panneau-telegram.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-panneau-telegram.html",
+              "boardTitle": "V2 · Telegram alert sheet",
+              "state": "Telegram alert sheet",
+              "label": "Panneau de l'alerte Telegram",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.3.pdf",
+                "page": 3
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/panneau-telegram-01-panneau-telegram.png",
+                  "description": "Panneau d'explication de l'alerte Telegram"
+                }
+              ]
+            },
+            {
+              "file": "visiteur/mobile/02-mon-ticket/page-telegram-active.png",
+              "html": "html/visiteur/mobile/02-mon-ticket/page-telegram-active.html",
+              "boardTitle": "V2 · Telegram alert is on",
+              "state": "Telegram alert is on",
+              "label": "Alerte Telegram activée",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 7
+              },
+              "sections": [
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/telegram-active-01-notification-telegram.png",
+                  "description": "Notification de confirmation Telegram"
+                },
+                {
+                  "file": "visiteur/mobile/02-mon-ticket/sections/telegram-active-02-bouton-telegram-actif.png",
+                  "description": "État « Telegram alert is on »"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "« Cancel my ticket » → dialogue → état annulé",
+        "Servi, absent ou annulé : « Take a new ticket » → 01",
+        "Panneau Telegram → alerte Telegram activée"
+      ],
+      "components": [
+        "components/extraits/en-tete-mon-ticket.png",
+        "components/carte-ticket-attente.png",
+        "components/carte-ticket-bientot.png",
+        "components/carte-ticket-appele.png",
+        "components/carte-ticket-servi.png",
+        "components/carte-ticket-absent.png",
+        "components/carte-ticket-annule.png",
+        "components/bandeau-connexion.png",
+        "components/dialogue-confirmation.png",
+        "components/notifications-toast.png",
+        "components/squelette-chargement.png",
+        "components/boutons.png"
+      ]
+    },
+    {
+      "id": "03-ticket-introuvable",
+      "name": "Ticket introuvable",
+      "designCode": "V3",
+      "suggestedUrls": [
+        "/t/:token (lien inconnu ou ancien)"
+      ],
+      "versions": [
+        {
+          "area": "visiteur",
+          "device": "mobile",
+          "designSize": {
+            "width": 360,
+            "height": 800
+          },
+          "imageScale": 2,
+          "boardTitle": "V3 · Ticket not found",
+          "page": "visiteur/mobile/03-ticket-introuvable/page.png",
+          "html": "html/visiteur/mobile/03-ticket-introuvable/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+            "page": 26
+          },
+          "sections": [
+            {
+              "file": "visiteur/mobile/03-ticket-introuvable/sections/01-message-introuvable.png",
+              "description": "Message « This ticket does not exist or has expired. »"
+            },
+            {
+              "file": "visiteur/mobile/03-ticket-introuvable/sections/02-bouton-nouveau-ticket.png",
+              "description": "Bouton « Take a new ticket »"
+            }
+          ],
+          "variants": []
+        }
+      ],
+      "exits": [
+        "« Take a new ticket » → 01"
+      ],
+      "components": [
+        "components/en-tete-visiteur.png",
+        "components/boutons.png"
+      ]
+    },
+    {
+      "id": "04-connexion",
+      "name": "Connexion du personnel",
+      "designCode": "S1",
+      "suggestedUrls": [
+        "/login",
+        "/login/2fa",
+        "/login/new-password",
+        "/login/forgot"
+      ],
+      "versions": [
+        {
+          "area": "personnel",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 900
+          },
+          "imageScale": 2,
+          "boardTitle": "S1 · Staff login",
+          "page": "personnel/desktop/04-connexion/page.png",
+          "html": "html/personnel/desktop/04-connexion/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+            "page": 30
+          },
+          "sections": [
+            {
+              "file": "personnel/desktop/04-connexion/sections/01-panneau-marque.png",
+              "description": "Panneau de gauche avec la marque"
+            },
+            {
+              "file": "personnel/desktop/04-connexion/sections/02-formulaire.png",
+              "description": "Formulaire de connexion complet, liens et note visiteur"
+            }
+          ],
+          "variants": [
+            {
+              "file": "personnel/desktop/04-connexion/page-envoi.png",
+              "html": "html/personnel/desktop/04-connexion/page-envoi.html",
+              "boardTitle": "S1 · Submitting",
+              "state": "Submitting",
+              "label": "Connexion en cours",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 31
+              },
+              "sections": [
+                {
+                  "file": "personnel/desktop/04-connexion/sections/envoi-01-bouton-envoi.png",
+                  "description": "Bouton « Logging in… »"
+                }
+              ]
+            },
+            {
+              "file": "personnel/desktop/04-connexion/page-erreur-identifiants.png",
+              "html": "html/personnel/desktop/04-connexion/page-erreur-identifiants.html",
+              "boardTitle": "S1 · Wrong email or password",
+              "state": "Wrong email or password",
+              "label": "E-mail ou mot de passe incorrect",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 32
+              },
+              "sections": [
+                {
+                  "file": "personnel/desktop/04-connexion/sections/erreur-identifiants-01-champs-en-erreur.png",
+                  "description": "Champs en erreur, message « Email or password is incorrect. »"
+                }
+              ]
+            },
+            {
+              "file": "personnel/desktop/04-connexion/page-compte-desactive.png",
+              "html": "html/personnel/desktop/04-connexion/page-compte-desactive.html",
+              "boardTitle": "S1 · Account disabled",
+              "state": "Account disabled",
+              "label": "Compte désactivé",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 33
+              },
+              "sections": [
+                {
+                  "file": "personnel/desktop/04-connexion/sections/compte-desactive-01-alerte-compte-desactive.png",
+                  "description": "Alerte « Your account is disabled. »"
+                }
+              ],
+              "realHeight": 930
+            },
+            {
+              "file": "personnel/desktop/04-connexion/page-hors-ligne.png",
+              "html": "html/personnel/desktop/04-connexion/page-hors-ligne.html",
+              "boardTitle": "S1 · Server unavailable",
+              "state": "Server unavailable",
+              "label": "Connexion perdue ou serveur indisponible",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 34
+              },
+              "sections": [
+                {
+                  "file": "personnel/desktop/04-connexion/sections/hors-ligne-01-bandeau-connexion.png",
+                  "description": "Bandeau de connexion sur toute la largeur"
+                }
+              ]
+            },
+            {
+              "file": "personnel/desktop/04-connexion/page-bloque.png",
+              "html": "html/personnel/desktop/04-connexion/page-bloque.html",
+              "boardTitle": "S1 · Too many attempts (locked)",
+              "state": "Too many attempts (locked)",
+              "label": "Connexion bloquée après trop de tentatives",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 35
+              },
+              "sections": [
+                {
+                  "file": "personnel/desktop/04-connexion/sections/bloque-01-alerte-et-formulaire-bloque.png",
+                  "description": "Alerte de blocage et bouton avec compte à rebours"
+                }
+              ]
+            },
+            {
+              "file": "personnel/desktop/04-connexion/page-mot-de-passe-oublie.png",
+              "html": "html/personnel/desktop/04-connexion/page-mot-de-passe-oublie.html",
+              "boardTitle": "S1 · Forgot password",
+              "state": "Forgot password",
+              "label": "Mot de passe oublié",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 36
+              },
+              "sections": [
+                {
+                  "file": "personnel/desktop/04-connexion/sections/mot-de-passe-oublie-01-aide-mot-de-passe.png",
+                  "description": "Explication « Forgot your password? » en 3 étapes"
+                }
+              ]
+            },
+            {
+              "file": "personnel/desktop/04-connexion/page-nouveau-mot-de-passe.png",
+              "html": "html/personnel/desktop/04-connexion/page-nouveau-mot-de-passe.html",
+              "boardTitle": "S1 · Choose a new password (first login)",
+              "state": "Choose a new password (first login)",
+              "label": "Nouveau mot de passe, première connexion",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 37
+              },
+              "sections": [
+                {
+                  "file": "personnel/desktop/04-connexion/sections/nouveau-mot-de-passe-01-formulaire-nouveau-mot-de-passe.png",
+                  "description": "Formulaire du nouveau mot de passe et ses règles"
+                }
+              ]
+            },
+            {
+              "file": "personnel/desktop/04-connexion/page-double-authentification-config.png",
+              "html": "html/personnel/desktop/04-connexion/page-double-authentification-config.html",
+              "boardTitle": "S1 · Two-step login setup (administrator, first login)",
+              "state": "Two-step login setup (administrator, first login)",
+              "label": "Configuration de la double authentification (admin)",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 38
+              },
+              "sections": [
+                {
+                  "file": "personnel/desktop/04-connexion/sections/double-authentification-config-01-configuration-deux-etapes.png",
+                  "description": "QR code, clé et code à 6 chiffres"
+                }
+              ]
+            },
+            {
+              "file": "personnel/desktop/04-connexion/page-double-authentification-code.png",
+              "html": "html/personnel/desktop/04-connexion/page-double-authentification-code.html",
+              "boardTitle": "S1 · Two-step login code (administrator)",
+              "state": "Two-step login code (administrator)",
+              "label": "Code de double authentification (admin)",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+                "page": 39
+              },
+              "sections": [
+                {
+                  "file": "personnel/desktop/04-connexion/sections/double-authentification-code-01-saisie-du-code.png",
+                  "description": "Saisie du code à 6 chiffres et aide code de secours"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "Agent → 05",
+        "Administrateur → code de double authentification → 07",
+        "Mot de passe oublié → retour à 04",
+        "Mot de passe temporaire → nouveau mot de passe → 05 (agent) ou configuration de la double authentification (admin)",
+        "« Privacy and terms » → 15"
+      ],
+      "components": [
+        "components/champs-formulaire.png",
+        "components/boutons.png",
+        "components/bandeau-connexion.png"
+      ]
+    },
+    {
+      "id": "05-choisir-un-guichet",
+      "name": "Choisir un guichet",
+      "designCode": "A1",
+      "suggestedUrls": [
+        "/agent (première visite de la session)"
+      ],
+      "versions": [
+        {
+          "area": "agent",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 900
+          },
+          "imageScale": 2,
+          "boardTitle": "A1 · Choose my counter",
+          "page": "agent/desktop/05-choisir-un-guichet/page.png",
+          "html": "html/agent/desktop/05-choisir-un-guichet/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 8
+          },
+          "sections": [
+            {
+              "file": "agent/desktop/05-choisir-un-guichet/sections/01-titre.png",
+              "description": "Date, titre et phrase courte"
+            },
+            {
+              "file": "agent/desktop/05-choisir-un-guichet/sections/02-grille-guichets.png",
+              "description": "Grille des guichets : libre, choisi, occupé"
+            }
+          ],
+          "variants": [
+            {
+              "file": "agent/desktop/05-choisir-un-guichet/page-chargement.png",
+              "html": "html/agent/desktop/05-choisir-un-guichet/page-chargement.html",
+              "boardTitle": "A1 · Loading",
+              "state": "Loading",
+              "label": "Chargement",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 9
+              },
+              "sections": [
+                {
+                  "file": "agent/desktop/05-choisir-un-guichet/sections/chargement-01-squelette-grille.png",
+                  "description": "Guichets en chargement"
+                }
+              ]
+            },
+            {
+              "file": "agent/desktop/05-choisir-un-guichet/page-vide.png",
+              "html": "html/agent/desktop/05-choisir-un-guichet/page-vide.html",
+              "boardTitle": "A1 · No active counter",
+              "state": "No active counter",
+              "label": "État vide",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 10
+              },
+              "sections": [
+                {
+                  "file": "agent/desktop/05-choisir-un-guichet/sections/vide-01-message-aucun-guichet.png",
+                  "description": "Message « No counter is set up. »"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "Choisir un guichet → 06 (un guichet « In use » par un autre agent ne peut pas être choisi)",
+        "« Log out » → 04"
+      ],
+      "components": [
+        "components/extraits/barre-agent-sans-guichet.png",
+        "components/squelette-chargement.png",
+        "components/etat-vide.png"
+      ]
+    },
+    {
+      "id": "06-poste-guichet",
+      "name": "Poste du guichet",
+      "designCode": "A2",
+      "suggestedUrls": [
+        "/agent"
+      ],
+      "versions": [
+        {
+          "area": "agent",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 1000
+          },
+          "imageScale": 2,
+          "boardTitle": "A2 · Counter workspace (working prototype)",
+          "page": "agent/desktop/06-poste-guichet/page.png",
+          "html": "html/agent/desktop/06-poste-guichet/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 11
+          },
+          "sections": [
+            {
+              "file": "agent/desktop/06-poste-guichet/sections/01-ticket-en-cours.png",
+              "description": "Ticket en cours avec « Served » et « Absent »"
+            },
+            {
+              "file": "agent/desktop/06-poste-guichet/sections/02-appeler-suivant-bloque.png",
+              "description": "Bouton « Call next » bloqué et son explication"
+            },
+            {
+              "file": "agent/desktop/06-poste-guichet/sections/03-file-attente.png",
+              "description": "File : nombre, 3 prochains, autres services"
+            },
+            {
+              "file": "agent/desktop/06-poste-guichet/sections/04-mes-appels.png",
+              "description": "Tableau « My calls today »"
+            }
+          ],
+          "variants": [
+            {
+              "file": "agent/desktop/06-poste-guichet/page-aucun-ticket.png",
+              "html": "html/agent/desktop/06-poste-guichet/page-aucun-ticket.html",
+              "boardTitle": "A2 · No current ticket",
+              "state": "No current ticket",
+              "label": "Aucun ticket en cours",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 12
+              },
+              "sections": [
+                {
+                  "file": "agent/desktop/06-poste-guichet/sections/aucun-ticket-01-aucun-ticket-et-appel.png",
+                  "description": "Bloc « No ticket in progress » et bouton « Call next » actif"
+                }
+              ],
+              "realHeight": 1222
+            },
+            {
+              "file": "agent/desktop/06-poste-guichet/page-file-vide.png",
+              "html": "html/agent/desktop/06-poste-guichet/page-file-vide.html",
+              "boardTitle": "A2 · No one waiting",
+              "state": "No one waiting",
+              "label": "Personne n'attend",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 13
+              },
+              "sections": [
+                {
+                  "file": "agent/desktop/06-poste-guichet/sections/file-vide-01-file-vide.png",
+                  "description": "Aucun ticket, bouton bloqué et file vide"
+                }
+              ],
+              "realHeight": 1202
+            },
+            {
+              "file": "agent/desktop/06-poste-guichet/page-appel-en-cours.png",
+              "html": "html/agent/desktop/06-poste-guichet/page-appel-en-cours.html",
+              "boardTitle": "A2 · Calling",
+              "state": "Calling",
+              "label": "Appel en cours",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 14
+              },
+              "sections": [
+                {
+                  "file": "agent/desktop/06-poste-guichet/sections/appel-en-cours-01-appel-en-cours.png",
+                  "description": "Bloc « Calling the next visitor… » et bouton « Calling… »"
+                }
+              ],
+              "realHeight": 1222
+            },
+            {
+              "file": "agent/desktop/06-poste-guichet/page-erreur.png",
+              "html": "html/agent/desktop/06-poste-guichet/page-erreur.html",
+              "boardTitle": "A2 · Error toast",
+              "state": "Error toast",
+              "label": "Notification d'erreur",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 15
+              },
+              "sections": [
+                {
+                  "file": "agent/desktop/06-poste-guichet/sections/erreur-01-notification-erreur.png",
+                  "description": "Notification « Could not call the next ticket »"
+                }
+              ],
+              "realHeight": 1222
+            },
+            {
+              "file": "agent/desktop/06-poste-guichet/page-hors-ligne.png",
+              "html": "html/agent/desktop/06-poste-guichet/page-hors-ligne.html",
+              "boardTitle": "A2 · Connection lost",
+              "state": "Connection lost",
+              "label": "Connexion perdue ou serveur indisponible",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 16
+              },
+              "sections": [
+                {
+                  "file": "agent/desktop/06-poste-guichet/sections/hors-ligne-01-bandeau-connexion.png",
+                  "description": "Bandeau de connexion au-dessus de la barre agent"
+                }
+              ],
+              "realHeight": 1258
+            },
+            {
+              "file": "agent/desktop/06-poste-guichet/page-session-expiree.png",
+              "html": "html/agent/desktop/06-poste-guichet/page-session-expiree.html",
+              "boardTitle": "A2 · Session expired",
+              "state": "Session expired",
+              "label": "Session expirée",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 17
+              },
+              "sections": [
+                {
+                  "file": "agent/desktop/06-poste-guichet/sections/session-expiree-01-dialogue-session-expiree.png",
+                  "description": "Dialogue « Your session has ended. »"
+                }
+              ],
+              "realHeight": 1222
+            },
+            {
+              "file": "agent/desktop/06-poste-guichet/page-dialogue-ticket-ouvert.png",
+              "html": "html/agent/desktop/06-poste-guichet/page-dialogue-ticket-ouvert.html",
+              "boardTitle": "A2 · Change counter with an open ticket",
+              "state": "Change counter with an open ticket",
+              "label": "Changer de guichet avec un ticket ouvert",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 18
+              },
+              "sections": [
+                {
+                  "file": "agent/desktop/06-poste-guichet/sections/dialogue-ticket-ouvert-01-dialogue-ticket-ouvert.png",
+                  "description": "Dialogue « Ticket C-014 is still open »"
+                }
+              ],
+              "realHeight": 1222
+            }
+          ],
+          "realHeight": 1222
+        },
+        {
+          "area": "agent",
+          "device": "tablette",
+          "designSize": {
+            "width": 1024,
+            "height": 768
+          },
+          "imageScale": 2,
+          "boardTitle": "A2 · Counter workspace — tablet 1024",
+          "page": "agent/tablette/06-poste-guichet/page.png",
+          "html": "html/agent/tablette/06-poste-guichet/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 19
+          },
+          "sections": [
+            {
+              "file": "agent/tablette/06-poste-guichet/sections/01-ticket-en-cours.png",
+              "description": "Ticket en cours avec « Served » et « Absent »"
+            },
+            {
+              "file": "agent/tablette/06-poste-guichet/sections/02-appeler-suivant-bloque.png",
+              "description": "Bouton « Call next » bloqué et son explication"
+            },
+            {
+              "file": "agent/tablette/06-poste-guichet/sections/03-file-attente.png",
+              "description": "File : nombre, 3 prochains, autres services"
+            },
+            {
+              "file": "agent/tablette/06-poste-guichet/sections/04-mes-appels.png",
+              "description": "Liste « My calls today »"
+            }
+          ],
+          "variants": []
+        }
+      ],
+      "exits": [
+        "« Change counter » → 05 (dialogue si un ticket est ouvert)",
+        "« Log out » → 04"
+      ],
+      "components": [
+        "components/barre-agent.png",
+        "components/extraits/barre-agent-tablette.png",
+        "components/bouton-appeler-suivant.png",
+        "components/badges-statut.png",
+        "components/boutons.png",
+        "components/notifications-toast.png",
+        "components/bandeau-connexion.png",
+        "components/dialogue-confirmation.png",
+        "components/etat-vide.png"
+      ]
+    },
+    {
+      "id": "07-aujourd-hui",
+      "name": "Aujourd'hui",
+      "designCode": "AD1",
+      "suggestedUrls": [
+        "/admin"
+      ],
+      "versions": [
+        {
+          "area": "admin",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 1260
+          },
+          "imageScale": 2,
+          "boardTitle": "AD1 · Today",
+          "page": "admin/desktop/07-aujourd-hui/page.png",
+          "html": "html/admin/desktop/07-aujourd-hui/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+            "page": 3
+          },
+          "sections": [
+            {
+              "file": "admin/desktop/07-aujourd-hui/sections/01-en-tete-page.png",
+              "description": "Date, titre, heure de mise à jour et bouton « Open display screen »"
+            },
+            {
+              "file": "admin/desktop/07-aujourd-hui/sections/02-tuiles-resume.png",
+              "description": "Les 5 tuiles du jour"
+            },
+            {
+              "file": "admin/desktop/07-aujourd-hui/sections/03-tableau-par-service.png",
+              "description": "Tableau « By service »"
+            },
+            {
+              "file": "admin/desktop/07-aujourd-hui/sections/04-tableau-par-guichet.png",
+              "description": "Tableau « By counter »"
+            }
+          ],
+          "variants": [
+            {
+              "file": "admin/desktop/07-aujourd-hui/page-chargement.png",
+              "html": "html/admin/desktop/07-aujourd-hui/page-chargement.html",
+              "boardTitle": "AD1 · Loading",
+              "state": "Loading",
+              "label": "Chargement",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+                "page": 4
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/07-aujourd-hui/sections/chargement-01-squelette.png",
+                  "description": "Tuiles et tableau en chargement"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/07-aujourd-hui/page-debut-de-journee.png",
+              "html": "html/admin/desktop/07-aujourd-hui/page-debut-de-journee.html",
+              "boardTitle": "AD1 · Start of day",
+              "state": "Start of day",
+              "label": "Début de journée",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+                "page": 5
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/07-aujourd-hui/sections/debut-de-journee-01-debut-de-journee.png",
+                  "description": "Tuiles à zéro et message « No ticket yet today. »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/07-aujourd-hui/page-erreur.png",
+              "html": "html/admin/desktop/07-aujourd-hui/page-erreur.html",
+              "boardTitle": "AD1 · Error",
+              "state": "Error",
+              "label": "Erreur",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+                "page": 6
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/07-aujourd-hui/sections/erreur-01-alerte-et-tuiles.png",
+                  "description": "Alerte d'erreur et tuiles « Not available »"
+                }
+              ],
+              "realHeight": 1289
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "Barre latérale → 08, 09, 10, 11",
+        "Nom dans la barre → 13",
+        "« Log out » → 04"
+      ],
+      "components": [
+        "components/barre-laterale-admin.png",
+        "components/tuile-resume.png",
+        "components/badges-statut.png",
+        "components/squelette-chargement.png",
+        "components/etat-vide.png"
+      ]
+    },
+    {
+      "id": "08-services",
+      "name": "Services",
+      "designCode": "AD2",
+      "suggestedUrls": [
+        "/admin/services"
+      ],
+      "versions": [
+        {
+          "area": "admin",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 1000
+          },
+          "imageScale": 2,
+          "boardTitle": "AD2 · Services",
+          "page": "admin/desktop/08-services/page.png",
+          "html": "html/admin/desktop/08-services/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+            "page": 6
+          },
+          "sections": [
+            {
+              "file": "admin/desktop/08-services/sections/01-en-tete-page.png",
+              "description": "En-tête de page : titre, phrase courte et bouton d'action"
+            },
+            {
+              "file": "admin/desktop/08-services/sections/02-tableau-services.png",
+              "description": "Tableau des services"
+            }
+          ],
+          "variants": [
+            {
+              "file": "admin/desktop/08-services/page-formulaire-ajout.png",
+              "html": "html/admin/desktop/08-services/page-formulaire-ajout.html",
+              "boardTitle": "AD2 · Add form",
+              "state": "Add form",
+              "label": "Formulaire d'ajout",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 7
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/08-services/sections/formulaire-ajout-01-panneau-ajout.png",
+                  "description": "Panneau « Add service »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/08-services/page-formulaire-erreur.png",
+              "html": "html/admin/desktop/08-services/page-formulaire-erreur.html",
+              "boardTitle": "AD2 · Form error",
+              "state": "Form error",
+              "label": "Erreur dans le formulaire",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 8
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/08-services/sections/formulaire-erreur-01-champs-en-erreur.png",
+                  "description": "Champ « Prefix » en erreur"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/08-services/page-enregistrement.png",
+              "html": "html/admin/desktop/08-services/page-enregistrement.html",
+              "boardTitle": "AD2 · Saving",
+              "state": "Saving",
+              "label": "Enregistrement en cours",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 9
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/08-services/sections/enregistrement-01-pied-enregistrement.png",
+                  "description": "Pied du panneau, bouton « Saving… »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/08-services/page-dialogue-fermeture.png",
+              "html": "html/admin/desktop/08-services/page-dialogue-fermeture.html",
+              "boardTitle": "AD2 · Close confirmation",
+              "state": "Close confirmation",
+              "label": "Confirmation de fermeture d'un service",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 10
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/08-services/sections/dialogue-fermeture-01-dialogue-fermeture.png",
+                  "description": "Dialogue « Close Consultation? »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/08-services/page-notification-enregistre.png",
+              "html": "html/admin/desktop/08-services/page-notification-enregistre.html",
+              "boardTitle": "AD2 · Saved toast",
+              "state": "Saved toast",
+              "label": "Notification « enregistré »",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 11
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/08-services/sections/notification-enregistre-01-notification-enregistre.png",
+                  "description": "Notification « Service saved. »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/08-services/page-chargement.png",
+              "html": "html/admin/desktop/08-services/page-chargement.html",
+              "boardTitle": "AD2 · Loading",
+              "state": "Loading",
+              "label": "Chargement",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 12
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/08-services/sections/chargement-01-squelette-tableau.png",
+                  "description": "Tableau en chargement"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/08-services/page-vide.png",
+              "html": "html/admin/desktop/08-services/page-vide.html",
+              "boardTitle": "AD2 · Empty",
+              "state": "Empty",
+              "label": "État vide",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 13
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/08-services/sections/vide-01-message-vide.png",
+                  "description": "Message « No service yet. »"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "Barre latérale → 07, 09, 10, 11",
+        "Nom dans la barre → 13",
+        "« Log out » → 04"
+      ],
+      "components": [
+        "components/barre-laterale-admin.png",
+        "components/tableau-admin.png",
+        "components/panneau-formulaire.png",
+        "components/champs-formulaire.png",
+        "components/dialogue-confirmation.png",
+        "components/notifications-toast.png",
+        "components/squelette-chargement.png",
+        "components/etat-vide.png"
+      ]
+    },
+    {
+      "id": "09-guichets",
+      "name": "Guichets",
+      "designCode": "AD3",
+      "suggestedUrls": [
+        "/admin/counters"
+      ],
+      "versions": [
+        {
+          "area": "admin",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 960
+          },
+          "imageScale": 2,
+          "boardTitle": "AD3 · Counters",
+          "page": "admin/desktop/09-guichets/page.png",
+          "html": "html/admin/desktop/09-guichets/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+            "page": 24
+          },
+          "sections": [
+            {
+              "file": "admin/desktop/09-guichets/sections/01-en-tete-page.png",
+              "description": "En-tête de page : titre, phrase courte et bouton d'action"
+            },
+            {
+              "file": "admin/desktop/09-guichets/sections/02-tableau-guichets.png",
+              "description": "Tableau des guichets"
+            }
+          ],
+          "variants": [
+            {
+              "file": "admin/desktop/09-guichets/page-formulaire-ajout.png",
+              "html": "html/admin/desktop/09-guichets/page-formulaire-ajout.html",
+              "boardTitle": "AD3 · Add form",
+              "state": "Add form",
+              "label": "Formulaire d'ajout",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 15
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/09-guichets/sections/formulaire-ajout-01-panneau-ajout.png",
+                  "description": "Panneau « Add counter »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/09-guichets/page-enregistrement.png",
+              "html": "html/admin/desktop/09-guichets/page-enregistrement.html",
+              "boardTitle": "AD3 · Saving",
+              "state": "Saving",
+              "label": "Enregistrement en cours",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 16
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/09-guichets/sections/enregistrement-01-pied-enregistrement.png",
+                  "description": "Pied du panneau, bouton « Saving… »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/09-guichets/page-erreur-serveur.png",
+              "html": "html/admin/desktop/09-guichets/page-erreur-serveur.html",
+              "boardTitle": "AD3 · Error toast",
+              "state": "Error toast",
+              "label": "Erreur du serveur",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 25
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/09-guichets/sections/erreur-serveur-01-notification-erreur.png",
+                  "description": "Notification « Service unavailable, please try again »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/09-guichets/page-formulaire-erreur.png",
+              "html": "html/admin/desktop/09-guichets/page-formulaire-erreur.html",
+              "boardTitle": "AD3 · Form error",
+              "state": "Form error",
+              "label": "Erreur dans le formulaire",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 26
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/09-guichets/sections/formulaire-erreur-01-champs-en-erreur.png",
+                  "description": "Champ « Name » en erreur : « This name is already used. »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/09-guichets/page-chargement.png",
+              "html": "html/admin/desktop/09-guichets/page-chargement.html",
+              "boardTitle": "AD3 · Loading",
+              "state": "Loading",
+              "label": "Chargement",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 18
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/09-guichets/sections/chargement-01-squelette-tableau.png",
+                  "description": "Tableau en chargement"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/09-guichets/page-vide.png",
+              "html": "html/admin/desktop/09-guichets/page-vide.html",
+              "boardTitle": "AD3 · Empty",
+              "state": "Empty",
+              "label": "État vide",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 19
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/09-guichets/sections/vide-01-message-vide.png",
+                  "description": "Message « No counter yet. »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/09-guichets/page-aucun-service.png",
+              "html": "html/admin/desktop/09-guichets/page-aucun-service.html",
+              "boardTitle": "AD3 · No service yet",
+              "state": "No service yet",
+              "label": "Aucun service créé",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 20
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/09-guichets/sections/aucun-service-01-message-aucun-service.png",
+                  "description": "Bouton d'ajout bloqué et message « Create a service first. »"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "« Go to Services » quand aucun service existe → 08",
+        "Barre latérale → 07, 08, 10, 11",
+        "Nom dans la barre → 13",
+        "« Log out » → 04"
+      ],
+      "components": [
+        "components/barre-laterale-admin.png",
+        "components/tableau-admin.png",
+        "components/badges-statut.png",
+        "components/panneau-formulaire.png",
+        "components/champs-formulaire.png",
+        "components/extraits/interrupteur.png",
+        "components/notifications-toast.png",
+        "components/squelette-chargement.png",
+        "components/etat-vide.png"
+      ]
+    },
+    {
+      "id": "10-agents",
+      "name": "Agents",
+      "designCode": "AD4",
+      "suggestedUrls": [
+        "/admin/agents"
+      ],
+      "versions": [
+        {
+          "area": "admin",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 1000
+          },
+          "imageScale": 2,
+          "boardTitle": "AD4 · Agents",
+          "page": "admin/desktop/10-agents/page.png",
+          "html": "html/admin/desktop/10-agents/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+            "page": 21
+          },
+          "sections": [
+            {
+              "file": "admin/desktop/10-agents/sections/01-en-tete-page.png",
+              "description": "En-tête de page : titre, phrase courte et bouton d'action"
+            },
+            {
+              "file": "admin/desktop/10-agents/sections/02-tableau-agents.png",
+              "description": "Tableau des comptes"
+            }
+          ],
+          "variants": [
+            {
+              "file": "admin/desktop/10-agents/page-formulaire-ajout.png",
+              "html": "html/admin/desktop/10-agents/page-formulaire-ajout.html",
+              "boardTitle": "AD4 · Add form",
+              "state": "Add form",
+              "label": "Formulaire d'ajout",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 22
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/10-agents/sections/formulaire-ajout-01-panneau-ajout.png",
+                  "description": "Panneau « Add agent »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/10-agents/page-formulaire-erreur.png",
+              "html": "html/admin/desktop/10-agents/page-formulaire-erreur.html",
+              "boardTitle": "AD4 · Form error",
+              "state": "Form error",
+              "label": "Erreur dans le formulaire",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 23
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/10-agents/sections/formulaire-erreur-01-champs-en-erreur.png",
+                  "description": "Champ « Email » en erreur"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/10-agents/page-enregistrement.png",
+              "html": "html/admin/desktop/10-agents/page-enregistrement.html",
+              "boardTitle": "AD4 · Saving",
+              "state": "Saving",
+              "label": "Enregistrement en cours",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 24
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/10-agents/sections/enregistrement-01-pied-enregistrement.png",
+                  "description": "Pied du panneau, bouton « Saving… »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/10-agents/page-dialogue-desactivation.png",
+              "html": "html/admin/desktop/10-agents/page-dialogue-desactivation.html",
+              "boardTitle": "AD4 · Disable confirmation",
+              "state": "Disable confirmation",
+              "label": "Confirmation de désactivation d'un compte",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 25
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/10-agents/sections/dialogue-desactivation-01-dialogue-desactivation.png",
+                  "description": "Dialogue « Disable Mbah Clarisse? »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/10-agents/page-chargement.png",
+              "html": "html/admin/desktop/10-agents/page-chargement.html",
+              "boardTitle": "AD4 · Loading",
+              "state": "Loading",
+              "label": "Chargement",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 26
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/10-agents/sections/chargement-01-squelette-tableau.png",
+                  "description": "Tableau en chargement"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/10-agents/page-vide.png",
+              "html": "html/admin/desktop/10-agents/page-vide.html",
+              "boardTitle": "AD4 · Empty",
+              "state": "Empty",
+              "label": "État vide",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 27
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/10-agents/sections/vide-01-message-vide.png",
+                  "description": "Message « No agent yet. »"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/10-agents/page-dialogue-reinitialisation.png",
+              "html": "html/admin/desktop/10-agents/page-dialogue-reinitialisation.html",
+              "boardTitle": "AD4 · Password reset (shown once)",
+              "state": "Password reset (shown once)",
+              "label": "Mot de passe réinitialisé, montré une seule fois",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 28
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/10-agents/sections/dialogue-reinitialisation-01-dialogue-reinitialisation.png",
+                  "description": "Dialogue du mot de passe temporaire, montré une seule fois"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "Barre latérale → 07, 08, 09, 11",
+        "Nom dans la barre → 13",
+        "« Log out » → 04"
+      ],
+      "components": [
+        "components/barre-laterale-admin.png",
+        "components/tableau-admin.png",
+        "components/badges-statut.png",
+        "components/panneau-formulaire.png",
+        "components/champs-formulaire.png",
+        "components/dialogue-confirmation.png",
+        "components/squelette-chargement.png",
+        "components/etat-vide.png"
+      ]
+    },
+    {
+      "id": "11-qr-code",
+      "name": "QR code",
+      "designCode": "AD5",
+      "suggestedUrls": [
+        "/admin/qr"
+      ],
+      "versions": [
+        {
+          "area": "admin",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 900
+          },
+          "imageScale": 2,
+          "boardTitle": "AD5 · QR code",
+          "page": "admin/desktop/11-qr-code/page.png",
+          "html": "html/admin/desktop/11-qr-code/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+            "page": 29
+          },
+          "sections": [
+            {
+              "file": "admin/desktop/11-qr-code/sections/01-carte-qr.png",
+              "description": "Carte du QR code"
+            },
+            {
+              "file": "admin/desktop/11-qr-code/sections/02-lien-et-actions.png",
+              "description": "Lien, copie, impression et téléchargement"
+            },
+            {
+              "file": "admin/desktop/11-qr-code/sections/03-conseils-affichage.png",
+              "description": "Bloc « Before you put it up »"
+            }
+          ],
+          "variants": [
+            {
+              "file": "admin/desktop/11-qr-code/page-chargement.png",
+              "html": "html/admin/desktop/11-qr-code/page-chargement.html",
+              "boardTitle": "AD5 · QR code — loading",
+              "state": "QR code — loading",
+              "label": "Chargement",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 30
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/11-qr-code/sections/chargement-01-squelette.png",
+                  "description": "QR code et blocs en chargement"
+                }
+              ]
+            },
+            {
+              "file": "admin/desktop/11-qr-code/page-erreur.png",
+              "html": "html/admin/desktop/11-qr-code/page-erreur.html",
+              "boardTitle": "AD5 · QR code — error",
+              "state": "QR code — error",
+              "label": "Erreur",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 31
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/11-qr-code/sections/erreur-01-message-erreur.png",
+                  "description": "Message « The QR code could not be loaded. »"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "« Print poster » → 12",
+        "Barre latérale → 07, 08, 09, 10",
+        "Nom dans la barre → 13",
+        "« Log out » → 04"
+      ],
+      "components": [
+        "components/barre-laterale-admin.png",
+        "components/boutons.png",
+        "components/squelette-chargement.png",
+        "components/etat-vide.png"
+      ]
+    },
+    {
+      "id": "12-affiche-qr",
+      "name": "Affiche QR (A4)",
+      "designCode": "AD6",
+      "suggestedUrls": [
+        "/admin/qr/print"
+      ],
+      "versions": [
+        {
+          "area": "admin",
+          "device": "desktop",
+          "designSize": {
+            "width": 794,
+            "height": 1123
+          },
+          "imageScale": 2,
+          "boardTitle": "AD6 · QR poster (A4 print)",
+          "page": "admin/desktop/12-affiche-qr/page.png",
+          "html": "html/admin/desktop/12-affiche-qr/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+            "page": 32
+          },
+          "sections": [
+            {
+              "file": "admin/desktop/12-affiche-qr/sections/01-en-tete.png",
+              "description": "Logo et nom du bureau"
+            },
+            {
+              "file": "admin/desktop/12-affiche-qr/sections/02-titre.png",
+              "description": "Titre « Skip the line. »"
+            },
+            {
+              "file": "admin/desktop/12-affiche-qr/sections/03-code-qr.png",
+              "description": "QR code et consigne de scan"
+            },
+            {
+              "file": "admin/desktop/12-affiche-qr/sections/04-etapes.png",
+              "description": "Les 3 étapes"
+            },
+            {
+              "file": "admin/desktop/12-affiche-qr/sections/05-pied.png",
+              "description": "Pied de l'affiche"
+            }
+          ],
+          "variants": []
+        }
+      ],
+      "exits": [],
+      "components": []
+    },
+    {
+      "id": "13-mon-compte",
+      "name": "Mon compte",
+      "designCode": "AD7",
+      "suggestedUrls": [
+        "/admin/account"
+      ],
+      "versions": [
+        {
+          "area": "admin",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 900
+          },
+          "imageScale": 2,
+          "boardTitle": "AD7 · My account",
+          "page": "admin/desktop/13-mon-compte/page.png",
+          "html": "html/admin/desktop/13-mon-compte/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+            "page": 33
+          },
+          "sections": [
+            {
+              "file": "admin/desktop/13-mon-compte/sections/01-profil.png",
+              "description": "Bloc « Profile »"
+            },
+            {
+              "file": "admin/desktop/13-mon-compte/sections/02-changer-mot-de-passe.png",
+              "description": "Bloc « Change password »"
+            },
+            {
+              "file": "admin/desktop/13-mon-compte/sections/03-double-authentification.png",
+              "description": "Bloc « Two-step login »"
+            },
+            {
+              "file": "admin/desktop/13-mon-compte/sections/04-sessions.png",
+              "description": "Bloc « Sessions »"
+            },
+            {
+              "file": "admin/desktop/13-mon-compte/sections/05-conditions-acceptees.png",
+              "description": "Ligne des conditions acceptées"
+            }
+          ],
+          "variants": [
+            {
+              "file": "admin/desktop/13-mon-compte/page-codes-de-secours.png",
+              "html": "html/admin/desktop/13-mon-compte/page-codes-de-secours.html",
+              "boardTitle": "AD7 · Recovery codes (shown once)",
+              "state": "Recovery codes (shown once)",
+              "label": "Codes de secours, montrés une seule fois",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+                "page": 34
+              },
+              "sections": [
+                {
+                  "file": "admin/desktop/13-mon-compte/sections/codes-de-secours-01-dialogue-codes-de-secours.png",
+                  "description": "Dialogue « Save your recovery codes »"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [
+        "Barre latérale → 07, 08, 09, 10, 11",
+        "« Log out » → 04"
+      ],
+      "components": [
+        "components/barre-laterale-admin.png",
+        "components/champs-formulaire.png",
+        "components/boutons.png",
+        "components/dialogue-confirmation.png"
+      ]
+    },
+    {
+      "id": "14-ecran-salle-attente",
+      "name": "Écran de la salle d'attente",
+      "designCode": "D1",
+      "suggestedUrls": [
+        "/display"
+      ],
+      "versions": [
+        {
+          "area": "affichage",
+          "device": "tv",
+          "designSize": {
+            "width": 1920,
+            "height": 1080
+          },
+          "imageScale": 2,
+          "boardTitle": "D1 · Waiting-room display — new call",
+          "page": "affichage/tv/14-ecran-salle-attente/page.png",
+          "html": "html/affichage/tv/14-ecran-salle-attente/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+            "page": 7
+          },
+          "sections": [
+            {
+              "file": "affichage/tv/14-ecran-salle-attente/sections/01-en-tete.png",
+              "description": "Logo, date et heure"
+            },
+            {
+              "file": "affichage/tv/14-ecran-salle-attente/sections/02-appel-en-cours.png",
+              "description": "Zone « Now calling »"
+            },
+            {
+              "file": "affichage/tv/14-ecran-salle-attente/sections/03-appels-recents.png",
+              "description": "Zone « Recent calls »"
+            },
+            {
+              "file": "affichage/tv/14-ecran-salle-attente/sections/04-pied.png",
+              "description": "Bandeau « Scan the QR code »"
+            }
+          ],
+          "variants": [
+            {
+              "file": "affichage/tv/14-ecran-salle-attente/page-demarrage.png",
+              "html": "html/affichage/tv/14-ecran-salle-attente/page-demarrage.html",
+              "boardTitle": "D1 · Starting (loading)",
+              "state": "Starting (loading)",
+              "label": "Démarrage",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 27
+              },
+              "sections": [
+                {
+                  "file": "affichage/tv/14-ecran-salle-attente/sections/demarrage-01-demarrage.png",
+                  "description": "Logo et barre « Starting the display… »"
+                }
+              ]
+            },
+            {
+              "file": "affichage/tv/14-ecran-salle-attente/page-aucun-appel.png",
+              "html": "html/affichage/tv/14-ecran-salle-attente/page-aucun-appel.html",
+              "boardTitle": "D1 · No call yet today",
+              "state": "No call yet today",
+              "label": "Aucun appel aujourd'hui",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+                "page": 29
+              },
+              "sections": [
+                {
+                  "file": "affichage/tv/14-ecran-salle-attente/sections/aucun-appel-01-accueil.png",
+                  "description": "Zone « Welcome. »"
+                },
+                {
+                  "file": "affichage/tv/14-ecran-salle-attente/sections/aucun-appel-02-appels-recents-vides.png",
+                  "description": "Zone « Recent calls » sans appel"
+                }
+              ]
+            },
+            {
+              "file": "affichage/tv/14-ecran-salle-attente/page-reconnexion.png",
+              "html": "html/affichage/tv/14-ecran-salle-attente/page-reconnexion.html",
+              "boardTitle": "D1 · Reconnecting",
+              "state": "Reconnecting",
+              "label": "Reconnexion",
+              "source": {
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+                "page": 8
+              },
+              "sections": [
+                {
+                  "file": "affichage/tv/14-ecran-salle-attente/sections/reconnexion-01-mention-reconnexion.png",
+                  "description": "Mention « Reconnecting… » au-dessus des appels"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": [],
+      "components": [
+        "components/bloc-appel-tv.png",
+        "components/ligne-appel-recent.png",
+        "components/blocs-affichage-tv.png"
+      ]
+    },
+    {
+      "id": "15-confidentialite",
+      "name": "Confidentialité et conditions",
+      "designCode": "L1",
+      "suggestedUrls": [
+        "/privacy"
+      ],
+      "versions": [
+        {
+          "area": "commun",
+          "device": "mobile",
+          "designSize": {
+            "width": 360,
+            "height": 800
+          },
+          "imageScale": 2,
+          "boardTitle": "L1 · Privacy and terms (phone)",
+          "page": "commun/mobile/15-confidentialite/page.png",
+          "html": "html/commun/mobile/15-confidentialite/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+            "page": 27
+          },
+          "sections": [
+            {
+              "file": "commun/mobile/15-confidentialite/sections/01-titre.png",
+              "description": "Retour, titre et version du texte"
+            },
+            {
+              "file": "commun/mobile/15-confidentialite/sections/02-donnees-gardees.png",
+              "description": "Bloc « What we keep »"
+            },
+            {
+              "file": "commun/mobile/15-confidentialite/sections/03-regles-de-la-file.png",
+              "description": "Bloc « Rules of the queue » et contact"
+            }
+          ],
+          "variants": []
+        },
+        {
+          "area": "commun",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 900
+          },
+          "imageScale": 2,
+          "boardTitle": "L1 · Privacy and terms (desktop)",
+          "page": "commun/desktop/15-confidentialite/page.png",
+          "html": "html/commun/desktop/15-confidentialite/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+            "page": 39
+          },
+          "sections": [
+            {
+              "file": "commun/desktop/15-confidentialite/sections/01-titre.png",
+              "description": "Retour, titre et version du texte"
+            },
+            {
+              "file": "commun/desktop/15-confidentialite/sections/02-visiteurs.png",
+              "description": "Bloc « Visitors »"
+            },
+            {
+              "file": "commun/desktop/15-confidentialite/sections/03-comptes-du-personnel.png",
+              "description": "Bloc « Staff accounts »"
+            },
+            {
+              "file": "commun/desktop/15-confidentialite/sections/04-regles.png",
+              "description": "Bloc « Rules of use »"
+            }
+          ],
+          "variants": []
+        }
+      ],
+      "exits": [
+        "« Back » → page précédente"
+      ],
+      "components": [
+        "components/en-tete-visiteur.png",
+        "components/extraits/en-tete-commun-bureau.png"
+      ]
+    },
+    {
+      "id": "16-page-introuvable",
+      "name": "Page introuvable",
+      "designCode": "X1",
+      "suggestedUrls": [
+        "toute route inconnue"
+      ],
+      "versions": [
+        {
+          "area": "commun",
+          "device": "mobile",
+          "designSize": {
+            "width": 360,
+            "height": 800
+          },
+          "imageScale": 2,
+          "boardTitle": "X1 · Page not found (phone)",
+          "page": "commun/mobile/16-page-introuvable/page.png",
+          "html": "html/commun/mobile/16-page-introuvable/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+            "page": 28
+          },
+          "sections": [
+            {
+              "file": "commun/mobile/16-page-introuvable/sections/01-message-404.png",
+              "description": "Message « This page does not exist. »"
+            },
+            {
+              "file": "commun/mobile/16-page-introuvable/sections/02-bouton-accueil.png",
+              "description": "Bouton « Go to the home page »"
+            }
+          ],
+          "variants": []
+        },
+        {
+          "area": "commun",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 900
+          },
+          "imageScale": 2,
+          "boardTitle": "X1 · Page not found (desktop)",
+          "page": "commun/desktop/16-page-introuvable/page.png",
+          "html": "html/commun/desktop/16-page-introuvable/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+            "page": 40
+          },
+          "sections": [
+            {
+              "file": "commun/desktop/16-page-introuvable/sections/01-message-404.png",
+              "description": "Message « This page does not exist. » et boutons"
+            }
+          ],
+          "variants": []
+        }
+      ],
+      "exits": [
+        "« Go to the home page » → 01",
+        "Ordinateur : « Staff login » → 04"
+      ],
+      "components": [
+        "components/en-tete-visiteur.png",
+        "components/extraits/en-tete-commun-bureau.png",
+        "components/boutons.png"
+      ]
+    },
+    {
+      "id": "17-erreur",
+      "name": "Erreur",
+      "designCode": "X3",
+      "suggestedUrls": [
+        "pas d'URL : affiché en cas de plantage"
+      ],
+      "versions": [
+        {
+          "area": "commun",
+          "device": "mobile",
+          "designSize": {
+            "width": 360,
+            "height": 800
+          },
+          "imageScale": 2,
+          "boardTitle": "X3 · Something went wrong (phone)",
+          "page": "commun/mobile/17-erreur/page.png",
+          "html": "html/commun/mobile/17-erreur/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.3.pdf",
+            "page": 4
+          },
+          "sections": [
+            {
+              "file": "commun/mobile/17-erreur/sections/01-message-erreur.png",
+              "description": "Message « Something went wrong. » et code d'erreur"
+            },
+            {
+              "file": "commun/mobile/17-erreur/sections/02-boutons-action.png",
+              "description": "Boutons « Try again » et « Go to the home page »"
+            }
+          ],
+          "variants": []
+        },
+        {
+          "area": "commun",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 900
+          },
+          "imageScale": 2,
+          "boardTitle": "X3 · Something went wrong (desktop)",
+          "page": "commun/desktop/17-erreur/page.png",
+          "html": "html/commun/desktop/17-erreur/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+            "page": 41
+          },
+          "sections": [
+            {
+              "file": "commun/desktop/17-erreur/sections/01-message-erreur.png",
+              "description": "Message « Something went wrong. », code et boutons"
+            }
+          ],
+          "variants": []
+        }
+      ],
+      "exits": [
+        "« Go to the home page » → 01",
+        "« Try again » → nouvel essai"
+      ],
+      "components": [
+        "components/en-tete-visiteur.png",
+        "components/extraits/en-tete-commun-bureau.png",
+        "components/boutons.png"
+      ]
+    },
+    {
+      "id": "18-session-terminee",
+      "name": "Session terminée",
+      "designCode": "X4",
+      "suggestedUrls": [
+        "pas d'URL : dialogue au-dessus d'une page du personnel"
+      ],
+      "versions": [
+        {
+          "area": "commun",
+          "device": "desktop",
+          "designSize": {
+            "width": 1440,
+            "height": 900
+          },
+          "imageScale": 2,
+          "boardTitle": "X4 · Session ended (staff)",
+          "page": "commun/desktop/18-session-terminee/page.png",
+          "html": "html/commun/desktop/18-session-terminee/page.html",
+          "source": {
+            "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+            "page": 5
+          },
+          "sections": [
+            {
+              "file": "commun/desktop/18-session-terminee/sections/01-dialogue-session-terminee.png",
+              "description": "Dialogue « Your session has ended »"
+            }
+          ],
+          "variants": []
+        }
+      ],
+      "exits": [
+        "« Log in again » → 04"
+      ],
+      "components": [
+        "components/barre-laterale-admin.png",
+        "components/dialogue-confirmation.png"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "file": "components/fondations.png",
+      "description": "Planche officielle complète : couleurs, texte, boutons, états",
+      "boardTitle": "00 · Foundations & components",
+      "html": "html/components/fondations.html",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.3.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": []
+    },
+    {
+      "file": "components/barre-laterale-admin.png",
+      "description": "Barre latérale de l'administration",
+      "boardTitle": "Component · Admin sidebar",
+      "html": "html/components/barre-laterale-admin.html",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "page": 3
+      },
+      "usedBy": [
+        "07-aujourd-hui",
+        "08-services",
+        "09-guichets",
+        "10-agents",
+        "11-qr-code",
+        "13-mon-compte",
+        "18-session-terminee"
+      ]
+    },
+    {
+      "file": "components/barre-agent.png",
+      "description": "Barre du haut du poste agent",
+      "boardTitle": "Component · Agent top bar",
+      "html": "html/components/barre-agent.html",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "page": 4
+      },
+      "usedBy": [
+        "06-poste-guichet"
+      ]
+    },
+    {
+      "file": "components/couleurs.png",
+      "description": "Palette officielle avec les codes",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": []
+    },
+    {
+      "file": "components/typographie.png",
+      "description": "Tailles et graisses de texte",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": []
+    },
+    {
+      "file": "components/boutons.png",
+      "description": "Tous les boutons et leurs états",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "01-choisir-un-service",
+        "02-mon-ticket",
+        "03-ticket-introuvable",
+        "04-connexion",
+        "06-poste-guichet",
+        "11-qr-code",
+        "13-mon-compte",
+        "16-page-introuvable",
+        "17-erreur"
+      ]
+    },
+    {
+      "file": "components/badges-statut.png",
+      "description": "Badges de statut",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "06-poste-guichet",
+        "07-aujourd-hui",
+        "09-guichets",
+        "10-agents"
+      ]
+    },
+    {
+      "file": "components/carte-ticket-attente.png",
+      "description": "Carte de ticket, état « Waiting »",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "02-mon-ticket"
+      ]
+    },
+    {
+      "file": "components/carte-ticket-bientot.png",
+      "description": "Carte de ticket, état « Almost your turn »",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "02-mon-ticket"
+      ]
+    },
+    {
+      "file": "components/carte-ticket-appele.png",
+      "description": "Carte de ticket, état « It's your turn! »",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "02-mon-ticket"
+      ]
+    },
+    {
+      "file": "components/carte-ticket-servi.png",
+      "description": "Carte de ticket, état « Served »",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "02-mon-ticket"
+      ]
+    },
+    {
+      "file": "components/carte-ticket-absent.png",
+      "description": "Carte de ticket, état « Absent »",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "02-mon-ticket"
+      ]
+    },
+    {
+      "file": "components/carte-ticket-annule.png",
+      "description": "Carte de ticket, état « Cancelled »",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "02-mon-ticket"
+      ]
+    },
+    {
+      "file": "components/carte-service.png",
+      "description": "Carte d'un service",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "01-choisir-un-service"
+      ]
+    },
+    {
+      "file": "components/champs-formulaire.png",
+      "description": "Champs de formulaire, normal et en erreur",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "04-connexion",
+        "08-services",
+        "09-guichets",
+        "10-agents",
+        "13-mon-compte"
+      ]
+    },
+    {
+      "file": "components/tuile-resume.png",
+      "description": "Tuile de chiffre du jour",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "07-aujourd-hui"
+      ]
+    },
+    {
+      "file": "components/notifications-toast.png",
+      "description": "Notifications de succès et d'erreur",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "02-mon-ticket",
+        "06-poste-guichet",
+        "08-services",
+        "09-guichets"
+      ]
+    },
+    {
+      "file": "components/bandeau-connexion.png",
+      "description": "Bandeau de connexion perdue",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "01-choisir-un-service",
+        "02-mon-ticket",
+        "04-connexion",
+        "06-poste-guichet"
+      ]
+    },
+    {
+      "file": "components/squelette-chargement.png",
+      "description": "Squelette de chargement",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "01-choisir-un-service",
+        "02-mon-ticket",
+        "05-choisir-un-guichet",
+        "07-aujourd-hui",
+        "08-services",
+        "09-guichets",
+        "10-agents",
+        "11-qr-code"
+      ]
+    },
+    {
+      "file": "components/dialogue-confirmation.png",
+      "description": "Dialogue de confirmation",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "02-mon-ticket",
+        "06-poste-guichet",
+        "08-services",
+        "10-agents",
+        "13-mon-compte",
+        "18-session-terminee"
+      ]
+    },
+    {
+      "file": "components/etat-vide.png",
+      "description": "État vide avec une action",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "01-choisir-un-service",
+        "05-choisir-un-guichet",
+        "06-poste-guichet",
+        "07-aujourd-hui",
+        "08-services",
+        "09-guichets",
+        "10-agents",
+        "11-qr-code"
+      ]
+    },
+    {
+      "file": "components/blocs-affichage-tv.png",
+      "description": "Blocs de l'écran TV, à 40 %",
+      "boardTitle": "00 · Foundations & components",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.3.pdf",
+        "page": [
+          1,
+          2
+        ]
+      },
+      "usedBy": [
+        "14-ecran-salle-attente"
+      ]
+    },
+    {
+      "file": "components/en-tete-visiteur.png",
+      "description": "En-tête des pages visiteur",
+      "boardTitle": "V1 · Choose a service",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0-selection.pdf",
+        "page": 5
+      },
+      "usedBy": [
+        "01-choisir-un-service",
+        "03-ticket-introuvable",
+        "15-confidentialite",
+        "16-page-introuvable",
+        "17-erreur"
+      ]
+    },
+    {
+      "file": "components/extraits/en-tete-mon-ticket.png",
+      "description": "En-tête de la page ticket avec « Live »",
+      "boardTitle": "V2 · Waiting",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "page": 3
+      },
+      "usedBy": [
+        "02-mon-ticket"
+      ]
+    },
+    {
+      "file": "components/extraits/barre-agent-sans-guichet.png",
+      "description": "Barre agent avant le choix du guichet",
+      "boardTitle": "A1 · Choose my counter",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "page": 8
+      },
+      "usedBy": [
+        "05-choisir-un-guichet"
+      ]
+    },
+    {
+      "file": "components/bouton-appeler-suivant.png",
+      "description": "Grand bouton « Call next » actif",
+      "boardTitle": "A2 · No current ticket",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "page": 12
+      },
+      "usedBy": [
+        "06-poste-guichet"
+      ]
+    },
+    {
+      "file": "components/extraits/barre-agent-tablette.png",
+      "description": "Barre agent, version tablette",
+      "boardTitle": "A2 · Counter workspace — tablet 1024",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "page": 19
+      },
+      "usedBy": [
+        "06-poste-guichet"
+      ]
+    },
+    {
+      "file": "components/tableau-admin.png",
+      "description": "Modèle de tableau admin",
+      "boardTitle": "AD2 · Services",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+        "page": 6
+      },
+      "usedBy": [
+        "08-services",
+        "09-guichets",
+        "10-agents"
+      ]
+    },
+    {
+      "file": "components/panneau-formulaire.png",
+      "description": "Modèle de panneau de formulaire",
+      "boardTitle": "AD2 · Add form",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+        "page": 7
+      },
+      "usedBy": [
+        "08-services",
+        "09-guichets",
+        "10-agents"
+      ]
+    },
+    {
+      "file": "components/extraits/interrupteur.png",
+      "description": "Interrupteur « Active » du formulaire guichet",
+      "boardTitle": "AD3 · Add form",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+        "page": 15
+      },
+      "usedBy": [
+        "09-guichets"
+      ]
+    },
+    {
+      "file": "components/bloc-appel-tv.png",
+      "description": "Grand bloc de l'appel en cours, TV",
+      "boardTitle": "D1 · Waiting-room display — new call",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": 7
+      },
+      "usedBy": [
+        "14-ecran-salle-attente"
+      ]
+    },
+    {
+      "file": "components/ligne-appel-recent.png",
+      "description": "Une ligne d'appel récent, TV",
+      "boardTitle": "D1 · Waiting-room display — new call",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": 7
+      },
+      "usedBy": [
+        "14-ecran-salle-attente"
+      ]
+    },
+    {
+      "file": "components/extraits/en-tete-commun-bureau.png",
+      "description": "En-tête des pages communes sur ordinateur",
+      "boardTitle": "L1 · Privacy and terms (desktop)",
+      "source": {
+        "pdf": "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
+        "page": 39
+      },
+      "usedBy": [
+        "15-confidentialite",
+        "16-page-introuvable",
+        "17-erreur"
+      ]
+    }
+  ],
+  "unclassified": []
+}

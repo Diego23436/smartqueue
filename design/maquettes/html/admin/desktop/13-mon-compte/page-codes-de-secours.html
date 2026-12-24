@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>AD7 — Recovery codes</title>
+<script src="../../../assets/composants.js"></script>
+<script src="../../../assets/support.js"></script>
+<link rel="stylesheet" href="../../../assets/jetbrains-mono.css">
+<link rel="stylesheet" href="../../../assets/plus-jakarta-sans.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#00224F}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 18px;border-radius:14px;font-family:inherit;font-size:17px;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;border-radius:12px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;border:0}
+.btn:focus-visible,.big:focus-visible{outline:3px solid #6C9BEA;outline-offset:2px}
+.b1{background:#00224F;color:#FFFFFF}
+.b2{background:#FFFFFF;color:#172033;border:1px solid #C9D0DB}
+.bd{background:#B42318;color:#FFFFFF}
+.card{background:#FFFFFF;border:1px solid #DDE2EA;border-radius:16px}
+.lbl{font-size:13px;font-weight:700;color:#172033}
+.input{height:48px;width:100%;border:1px solid #C9D0DB;border-radius:10px;padding:0 14px;font-family:inherit;font-size:15px;color:#172033;background:#FFFFFF}
+.sk{background:linear-gradient(90deg,#E9EDF2 0%,#F4F6F9 50%,#E9EDF2 100%);background-size:200% 100%;animation:sksh 1.4s ease-in-out infinite;border-radius:8px}
+@keyframes sksh{to{background-position:-200% 0}}
+
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; background: #F3F5F8; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; color: #172033; position: relative">
+<div style="width: 248px; flex: none; display: flex"><dc-import name="AdminSidebar" active="account" hint-size="248px,100%"></dc-import></div>
+<main style="flex: 1; min-width: 0; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1240px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; color: #00224F">My account</h1><p style="margin: 0; font-size: 15px; color: #5E6878">Your login details and security.</p></div><div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #00224F">Profile</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: 120px 1fr; gap: 10px; font-size: 15px"><dt style="color: #5E6878">Full name</dt><dd style="margin: 0; font-weight: 700">Eyenga Patricia</dd><dt style="color: #5E6878">Email</dt><dd style="margin: 0; font-weight: 700">patricia@cliniqueespoir.cm</dd><dt style="color: #5E6878">Role</dt><dd style="margin: 0; font-weight: 700">Administrator</dd></dl>
+<p style="margin: 0; font-size: 13px; color: #5E6878">To change your email or role, ask another administrator.</p>
+</section>
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #00224F">Change password</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="cur">Current password</label><input id="cur" class="input" type="password" value="xxxxxxxxxx"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="new">New password</label><input id="new" class="input" type="password" value=""><span style="font-size: 13px; color: #5E6878">At least 10 characters. Not a common password.</span></div>
+<div><button type="button" class="btn b1">Save new password</button></div>
+<p style="margin: 0; font-size: 13px; color: #5E6878">After a change, you are logged out on all other devices.</p>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #00224F">Two-step login</h2><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: #E4F4E8; color: #00611F; font-size: 13px; font-weight: 800"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>On</span></div>
+<p style="margin: 0; font-size: 15px; color: #3E4A5E">A 6-digit code from your authenticator app is asked at each login. It is required for administrators and cannot be turned off.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a class="btn b2" href="../../../admin/desktop/13-mon-compte/page-codes-de-secours.html"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"></path></svg>New recovery codes</a><a class="btn b2" href="../../../personnel/desktop/04-connexion/page-double-authentification-config.html"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>Move to a new phone</a></div>
+</section>
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #00224F">Sessions</h2>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 10px 0; border-bottom: 1px solid #ECEFF3"><span><b>This computer</b> · Chrome, Douala</span><span style="color: #00611F; font-weight: 700">Now</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 10px 0"><span><b>Tablet</b> · Chrome, Douala</span><span style="color: #5E6878">Yesterday 17:40</span></div>
+<div><a class="btn b2" href="../../../personnel/desktop/04-connexion/page.html"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path></svg>Log out of all devices</a></div>
+</section>
+<section class="card" style="padding: 20px 24px; display: flex; gap: 12px; align-items: center; font-size: 14px"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#00224F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg><span>You accepted the <a href="../../../commun/desktop/15-confidentialite/page.html" style="font-weight: 700">terms of use and privacy policy</a> version 1.0 on 9 Nov 2026.</span></section>
+</div>
+</div>
+</main>
+<div style="position: absolute; inset: 0; background: rgba(10,22,44,.55); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div role="dialog" aria-modal="true" style="width: 100%; max-width: 520px; background: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 60px rgba(0,20,48,.35)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 800; color: #00224F">Save your recovery codes</h2><p style="margin: 0; font-size: 15px; color: #3E4A5E">If you lose your phone, each code lets you log in once. <b>They are shown only now.</b> Print them or keep them in a safe place.</p><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><span class="mono" style="padding: 10px 12px; border-radius: 10px; background: #F3F5F8; font-size: 15px; font-weight: 700; color: #00224F; text-align: center">7KQ2-M9XD</span><span class="mono" style="padding: 10px 12px; border-radius: 10px; background: #F3F5F8; font-size: 15px; font-weight: 700; color: #00224F; text-align: center">P4TR-8WZA</span><span class="mono" style="padding: 10px 12px; border-radius: 10px; background: #F3F5F8; font-size: 15px; font-weight: 700; color: #00224F; text-align: center">H3NE-2LCV</span><span class="mono" style="padding: 10px 12px; border-radius: 10px; background: #F3F5F8; font-size: 15px; font-weight: 700; color: #00224F; text-align: center">B6YU-5JFS</span><span class="mono" style="padding: 10px 12px; border-radius: 10px; background: #F3F5F8; font-size: 15px; font-weight: 700; color: #00224F; text-align: center">Q9GM-1RKT</span><span class="mono" style="padding: 10px 12px; border-radius: 10px; background: #F3F5F8; font-size: 15px; font-weight: 700; color: #00224F; text-align: center">D2XW-7PHN</span><span class="mono" style="padding: 10px 12px; border-radius: 10px; background: #F3F5F8; font-size: 15px; font-weight: 700; color: #00224F; text-align: center">V8LC-4ESQ</span><span class="mono" style="padding: 10px 12px; border-radius: 10px; background: #F3F5F8; font-size: 15px; font-weight: 700; color: #00224F; text-align: center">T5AJ-6MBY</span></div><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn b2"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>Copy</button><button type="button" class="btn b2">Print</button><a class="btn b1" href="../../../admin/desktop/07-aujourd-hui/page.html" style="margin-left: auto">I have saved them</a></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+
+
+</body></html>

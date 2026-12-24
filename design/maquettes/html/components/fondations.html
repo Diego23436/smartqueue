@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>SmartQueue — Foundations</title>
+<script src="../assets/composants.js"></script>
+<script src="../assets/support.js"></script>
+<link rel="stylesheet" href="../assets/plus-jakarta-sans.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F3F5F8}
+*{box-sizing:border-box}
+a{color:#00224F}a:hover{color:#0B3A7A}
+.card{background:#FFFFFF;border:1px solid #DDE2EA;border-radius:14px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5E6878}
+.h2{margin:0;font-size:18px;line-height:26px;font-weight:700;color:#00224F}
+.hint{font-size:12px;color:#5E6878}
+.tn{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:focus-visible{outline:3px solid #6C9BEA;outline-offset:2px}
+.btn-primary{background:#00224F;color:#FFFFFF}.btn-primary:hover{background:#0B3A7A;color:#FFFFFF}
+.btn-go{background:#007A2E;color:#FFFFFF}.btn-go:hover{background:#006626;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#172033;border-color:#C9D0DB}.btn-secondary:hover{background:#F6F8FB}
+.btn-danger{background:#B42318;color:#FFFFFF}.btn-danger:hover{background:#9A1D14}
+.btn-ghost{background:transparent;color:#3E4A5E}.btn-ghost:hover{background:#EDF0F5}
+.btn-off{background:#E7EAF0;color:#7A8394;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.b-wait{background:#E6ECF5;color:#00224F}.b-call{background:#007A2E;color:#FFFFFF}.b-ok{background:#E3F4E8;color:#00611F}.b-bad{background:#FDECEA;color:#A3241A}.b-neu{background:#EEF0F3;color:#475165}
+.sw{display:flex;flex-direction:column;gap:8px}
+.sw i{display:block;height:72px;border-radius:10px;border:1px solid rgba(0,0,0,.06)}
+.sw b{font-size:13px;color:#172033}
+.sw span{font-size:12px;color:#5E6878;font-family:ui-monospace,Menlo,monospace}
+.lbl{font-size:13px;font-weight:700;color:#172033}
+.input{height:46px;width:100%;border:1px solid #C9D0DB;border-radius:10px;padding:0 14px;font-family:inherit;font-size:15px;color:#172033;background:#FFFFFF}
+.skel{background:#E7EAF0;border-radius:8px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F3F5F8; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; color: #172033; padding: 56px 40px 80px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid #DDE2EA">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<img src="../assets/logo-smartqueue.png" alt="SmartQueue — Wait Smart. Go Faster." style="width: 340px; height: auto; display: block">
+<p style="margin: 0; max-width: 640px; color: #3E4A5E; font-size: 15px">Interface foundations for SmartQueue v1.0 — Devops003. One office, four areas (visitor, agent, admin, display). Colours come from the logo: navy for structure and text, green for “go” moments — your turn, served, open.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; font-size: 13px">
+<span class="hint">Visitor</span><b>360 × 800 phone</b>
+<span class="hint">Agent</span><b>1440 × 900 · tablet 1024</b>
+<span class="hint">Admin</span><b>1440 × 900 desktop</b>
+<span class="hint">Display</span><b>1920 × 1080 TV</b>
+</div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<span class="eyebrow">01 · Colour</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
+<div class="sw"><i style="background: #00224F"></i><b>Navy 900 · brand</b><span>#00224F</span></div>
+<div class="sw"><i style="background: #0B3A7A"></i><b>Navy 700 · hover</b><span>#0B3A7A</span></div>
+<div class="sw"><i style="background: #E6ECF5"></i><b>Navy 50 · waiting</b><span>#E6ECF5</span></div>
+<div class="sw"><i style="background: #00902F"></i><b>Green 600 · brand</b><span>#00902F</span></div>
+<div class="sw"><i style="background: #007A2E"></i><b>Green 700 · go / called</b><span>#007A2E</span></div>
+<div class="sw"><i style="background: #E3F4E8"></i><b>Green 50 · served</b><span>#E3F4E8</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
+<div class="sw"><i style="background: #172033"></i><b>Ink · text</b><span>#172033</span></div>
+<div class="sw"><i style="background: #5E6878"></i><b>Slate · secondary</b><span>#5E6878</span></div>
+<div class="sw"><i style="background: #DDE2EA"></i><b>Line · borders</b><span>#DDE2EA</span></div>
+<div class="sw"><i style="background: #F3F5F8"></i><b>Mist · background</b><span>#F3F5F8</span></div>
+<div class="sw"><i style="background: #B42318"></i><b>Red · danger, absent</b><span>#B42318</span></div>
+<div class="sw"><i style="background: #FDF0D2"></i><b>Amber 50 · connection</b><span>#FDF0D2</span></div>
+</div>
+<p class="hint" style="margin: 0">Green 600 is only used for large text (≥ 19 px bold) and decoration. Small text and buttons use Green 700 (5.6 : 1 on white). Every status also carries an icon or a word, never colour alone.</p>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr)); gap: 24px">
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<span class="eyebrow">02 · Type — Plus Jakarta Sans</span>
+<div style="display: flex; align-items: baseline; gap: 20px"><span class="tn" style="font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: #00224F">C-014</span><span class="hint">Ticket hero · 72 / 800 · tabular</span></div>
+<div style="display: flex; align-items: baseline; gap: 20px"><span style="font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -0.02em; color: #00224F">Choose a service</span><span class="hint">Title · 28 / 800</span></div>
+<div style="display: flex; align-items: baseline; gap: 20px"><span style="font-size: 18px; font-weight: 700; color: #00224F">4 people before you</span><span class="hint">Heading · 18 / 700</span></div>
+<div style="display: flex; align-items: baseline; gap: 20px"><span style="font-size: 15px">Keep this page open to follow your turn.</span><span class="hint">Body · 15 / 400 (phone) · 14 staff</span></div>
+<div style="display: flex; align-items: baseline; gap: 20px"><span class="eyebrow">Waiting now</span><span class="hint">Label · 12 / 700 caps</span></div>
+<p class="hint" style="margin: 0">TV display uses the same family: ticket 250 px, counter 120 px, nothing under 32 px.</p>
+</div>
+
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<span class="eyebrow">03 · Buttons</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button type="button" class="btn btn-primary">Take ticket</button>
+<button type="button" class="btn btn-go"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Served</button>
+<button type="button" class="btn btn-secondary" style="color: #A3241A; border: 2px solid #F3B8B2; background: #FFFFFF">Absent</button>
+<button type="button" class="btn btn-danger">Yes, cancel</button>
+<button type="button" class="btn btn-ghost">Cancel</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button type="button" class="btn btn-off" disabled="">Disabled</button>
+<button type="button" class="btn btn-primary" style="outline: 3px solid #6C9BEA; outline-offset: 2px">Keyboard focus</button>
+<button type="button" class="btn btn-primary" style="background: #3A5687"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"></path></svg>Loading…</button>
+</div>
+<button type="button" class="btn btn-primary" style="min-height: 96px; font-size: 24px; border-radius: 16px; gap: 14px"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>Call next</button>
+<span class="hint">Big action button · 112 px desktop, 96 px tablet · Agent area only. Visitor buttons are 52 px (secondary links 48 px), staff 44 px.</span>
+</div>
+</section>
+
+<section class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<span class="eyebrow">04 · Status badges — one component, every area</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span class="pill b-ok">Open</span><span class="pill b-neu">Closed</span><span class="pill b-ok">Active</span><span class="pill b-neu">Inactive</span><span class="pill b-neu">Disabled</span>
+<span style="width: 1px; background: #DDE2EA; margin: 0 6px"></span>
+<span class="pill b-wait">Waiting</span><span class="pill b-call">Called</span><span class="pill b-ok">Served</span><span class="pill b-bad">Absent</span><span class="pill b-neu">Cancelled</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<span class="eyebrow">05 · Ticket card — six variants (V2)</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #DDE2EA; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-height: 190px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #00224F"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Waiting</span>
+<b class="tn" style="font-size: 40px; line-height: 1; font-weight: 800; color: #00224F">C-014</b>
+<span style="font-size: 13px">4 people before you</span><span class="hint">about 20 min</span></div>
+<div style="background: #00224F; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; color: #FFFFFF; min-height: 190px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #BFD0EA"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>Almost your turn</span>
+<b class="tn" style="font-size: 40px; line-height: 1; font-weight: 800">C-014</b>
+<span style="font-size: 13px; font-weight: 700">2 people before you</span><span style="font-size: 12px; color: #BFD0EA">Come back now</span></div>
+<div style="background: #007A2E; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; color: #FFFFFF; min-height: 190px; box-shadow: 0 0 0 4px #BCE5C8">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>It's your turn!</span>
+<b class="tn" style="font-size: 40px; line-height: 1; font-weight: 800">C-014</b>
+<span style="font-size: 13px">Go to</span><b style="font-size: 22px; line-height: 1">Counter 2</b></div>
+<div style="background: #E3F4E8; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-height: 190px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #00611F"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>Served</span>
+<b class="tn" style="font-size: 40px; line-height: 1; font-weight: 800; color: #00611F">C-014</b>
+<span style="font-size: 13px; color: #00611F">Visit complete</span></div>
+<div style="background: #FDECEA; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-height: 190px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #A3241A"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>Absent</span>
+<b class="tn" style="font-size: 40px; line-height: 1; font-weight: 800; color: #A3241A">C-014</b>
+<span style="font-size: 13px; color: #A3241A">Go to the reception</span></div>
+<div style="background: #EEF0F3; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-height: 190px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #475165"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15 9-6 6M9 9l6 6"></path></svg>Cancelled</span>
+<b class="tn" style="font-size: 40px; line-height: 1; font-weight: 800; color: #6B7487; text-decoration: line-through; text-decoration-thickness: 3px">C-014</b>
+<span style="font-size: 13px; color: #475165">Ticket cancelled</span></div>
+</div>
+<p class="hint" style="margin: 0">Emphasis climbs with urgency: outline → navy fill → full green screen. Closed states (served, absent, cancelled) are flat tints so they never compete with an active ticket.</p>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="eyebrow">06 · Service card (V1)</span>
+<button type="button" style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; padding: 14px 16px; border: 1px solid #DDE2EA; border-radius: 16px; background: #FFFFFF; font-family: inherit; text-align: left; cursor: pointer">
+<span style="display: inline-flex; width: 52px; height: 52px; border-radius: 14px; background: #00224F; color: #FFFFFF; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; flex: none">C</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 17px; color: #00224F">Consultation</b><span style="font-size: 13px; color: #5E6878">6 people waiting · about 25 min</span></span>
+<svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#00224F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+</button>
+<span class="hint">The prefix letter is the service's icon: it is also the first letter of every ticket the visitor will see.</span>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="eyebrow">07 · Form fields</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="f1">Email</label><input id="f1" class="input" value="clarisse@cliniqueespoir.cm"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="f2">Prefix</label><input id="f2" class="input" value="CC" style="border-color: #B42318; background: #FFFBFA"><span role="alert" style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #B42318"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Prefix must be one letter.</span></div>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="eyebrow">08 · Summary tile (AD1)</span>
+<div style="border: 1px solid #DDE2EA; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span class="eyebrow">Tickets taken</span><b class="tn" style="font-size: 34px; line-height: 40px; font-weight: 800; color: #00224F">165</b><span class="hint">All services · since opening</span></div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="eyebrow">09 · Toasts</span>
+<div role="status" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #172033; color: #FFFFFF; font-size: 14px; box-shadow: 0 8px 24px rgba(23,32,51,.18)"><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: #00902F; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Service “Vaccination” saved.</div>
+<div role="alert" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #172033; color: #FFFFFF; font-size: 14px; box-shadow: 0 8px 24px rgba(23,32,51,.18)"><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: #D92D20; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"></path></svg></span>Service unavailable, please try again.</div>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="eyebrow">10 · Connection banner (X2)</span>
+<div role="status" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding: 8px 14px; border-radius: 10px; background: #FDF0D2; color: #6B4300; font-size: 14px; font-weight: 700"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8a15 15 0 0 0-11.3-3.7M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-1.9-1.3M2 2l20 20"></path></svg>Connection problem. Trying again…</div>
+<span class="hint">Full width, top of any screen. Disappears by itself. Data underneath stays visible.</span>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="eyebrow">11 · Skeleton loader</span>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid #DDE2EA; border-radius: 16px"><div class="skel" style="width: 52px; height: 52px; border-radius: 14px"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div class="skel" style="width: 60%; height: 14px"></div><div class="skel" style="width: 85%; height: 10px"></div></div></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid #DDE2EA; border-radius: 16px"><div class="skel" style="width: 52px; height: 52px; border-radius: 14px"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div class="skel" style="width: 45%; height: 14px"></div><div class="skel" style="width: 70%; height: 10px"></div></div></div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr)); gap: 24px">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="eyebrow">12 · Confirmation dialog</span>
+<div style="background: #5B6475; border-radius: 14px; padding: 36px; display: flex; justify-content: center">
+<div role="dialog" aria-labelledby="dlgt" style="width: 100%; max-width: 420px; background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 48px rgba(0,0,0,.25)">
+<h3 id="dlgt" style="margin: 0; font-size: 18px; color: #00224F">Close Consultation?</h3>
+<p style="margin: 0; color: #3E4A5E">Visitors will not be able to take new tickets. People already waiting keep their place.</p>
+<div style="display: flex; justify-content: flex-end; gap: 10px"><button type="button" class="btn btn-secondary">Keep open</button><button type="button" class="btn btn-danger">Close service</button></div>
+</div>
+</div>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="eyebrow">13 · Empty state</span>
+<div style="flex: 1; border: 1px dashed #C9D0DB; border-radius: 14px; padding: 36px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+<span style="display: inline-flex; width: 56px; height: 56px; border-radius: 16px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M8 14h4"></path></svg></span>
+<b style="font-size: 16px; color: #00224F">No service yet.</b>
+<span style="color: #5E6878">Add your first service.</span>
+<button type="button" class="btn btn-primary"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add service</button>
+</div>
+</div>
+</section>
+
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="eyebrow">14 · Display blocks (D1) — scaled 40 %</span>
+<div style="display: grid; grid-template-columns: 3fr 2fr; gap: 12px; background: #001A3D; border-radius: 14px; padding: 16px">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; color: #00224F">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #00611F">Now calling</span>
+<div style="display: flex; align-items: center; gap: 18px"><b class="tn" style="font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -0.02em">C-014</b><svg width="44" height="44" sc-camel-view-box="0 0 24 24" fill="none" stroke="#007A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><b style="font-size: 44px; line-height: 1; font-weight: 800; color: #007A2E">Counter 2</b></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 10px; background: #0A2C5C; color: #FFFFFF"><b class="tn" style="font-size: 26px">P-021</b><span style="font-size: 18px; font-weight: 700; color: #C9D6EA">Counter 3</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 10px; background: #0A2C5C; color: #FFFFFF"><b class="tn" style="font-size: 26px">C-013</b><span style="font-size: 18px; font-weight: 700; color: #C9D6EA">Counter 1</span></div>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:2840}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+
+
+</body></html>

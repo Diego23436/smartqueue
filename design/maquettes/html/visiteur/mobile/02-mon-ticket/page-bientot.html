@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>V2 — My ticket, almost your turn</title>
+<script src="../../../assets/composants.js"></script>
+<script src="../../../assets/support.js"></script>
+<link rel="stylesheet" href="../../../assets/plus-jakarta-sans.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.tn{font-variant-numeric:tabular-nums}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:14px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none}
+.big:focus-visible{outline:3px solid #6C9BEA;outline-offset:2px}
+.live{animation:sqpulse 1.6s ease-in-out infinite}
+@keyframes sqpulse{0%,100%{box-shadow:0 0 0 0 rgba(0,144,47,.45)}50%{box-shadow:0 0 0 5px rgba(0,144,47,0)}}
+.dot{width:26px;height:26px;border-radius:50%;background:#6F86AE;flex:none}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; display: flex; flex-direction: column; background: #E6ECF5; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.45; color: #172033; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 8px; padding: 12px 18px; background: #FFFFFF; border-bottom: 1px solid #DDE2EA">
+<svg width="30" height="25" sc-camel-view-box="0 0 68 56" aria-hidden="true"><path d="M8 42C3 33 10 20 27 12 42 5 57 5 63 10" fill="none" stroke="#00902F" stroke-width="5" stroke-linecap="round"></path><g transform="rotate(-16 34 30)"><path d="M12 18h44a3 3 0 0 1 3 3v6a4 4 0 0 0 0 8v6a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3v-6a4 4 0 0 0 0-8v-6a3 3 0 0 1 3-3z" fill="#00224F"></path><path d="M20 25h14" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"></path><path d="M20 32h26M20 37h18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></g><path d="M62 23c4 9-5 21-24 28-14 5-26 3-30-1" fill="none" stroke="#00902F" stroke-width="5" stroke-linecap="round"></path></svg>
+<span style="flex: 1; font-size: 13px; font-weight: 700; color: #00224F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Clinique Espoir, Bonamoussadi</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: #E3F4E8; color: #00611F; font-size: 12px; font-weight: 800"><span class="live" style="width: 8px; height: 8px; border-radius: 50%; background: #00902F"></span>Live</span>
+</header>
+
+<main style="flex: 1; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="Your ticket" style="position: relative; background: #00224F; border-radius: 22px; color: #FFFFFF; box-shadow: 0 14px 30px rgba(0,34,79,.28)">
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; color: #00224F; font-size: 13px; font-weight: 800"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>Almost your turn</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #AFC0DC; margin-top: 6px">Your number</span>
+<b class="tn" style="font-size: 80px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">C-014</b>
+<span style="font-size: 15px; color: #C9D6EA"><b style="color: #FFFFFF">Consultation</b> · Taken at 08:42</span>
+</div>
+<div aria-hidden="true" style="position: relative; height: 0; border-top: 2px dashed #2D4C7E; margin: 0 18px"><span style="position: absolute; left: -32px; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: #E6ECF5"></span><span style="position: absolute; right: -32px; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: #E6ECF5"></span></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 8px"><b class="tn" style="font-size: 52px; line-height: 1; font-weight: 800">2</b><span style="font-size: 19px; font-weight: 800">people before you</span></div>
+<div role="img" aria-label="Queue: counter, then 2 people, then you" style="display: flex; align-items: center; gap: 6px">
+<span style="display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 8px; border-radius: 8px; background: #FFFFFF; color: #00224F; font-size: 11px; font-weight: 800; letter-spacing: .04em">COUNTER</span>
+<span style="flex: 1; height: 2px; background: #2D4C7E"></span>
+<span class="dot"></span><span class="dot"></span>
+<span style="display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 10px; border-radius: 999px; background: #00902F; color: #FFFFFF; font-size: 12px; font-weight: 800">You</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; color: #00224F">
+<svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12h14M11 5l7 7-7 7"></path><path d="M21 4v16"></path></svg>
+<b style="font-size: 16px; line-height: 1.3">Please come back to the waiting room now.</b>
+</div>
+<span style="font-size: 14px; color: #C9D6EA">Estimated wait: <b class="tn" style="color: #FFFFFF">about 10 min</b></span>
+</div>
+</section>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDE2EA">
+<span style="display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: #E3F4E8; color: #00611F; align-items: center; justify-content: center; flex: none"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"></path></svg></span>
+<span style="flex: 1; font-size: 14px; font-weight: 700; color: #00611F">Telegram alert is on</span>
+<svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#00611F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+</div>
+
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px">
+<a class="big" href="../../../visiteur/mobile/02-mon-ticket/page-dialogue-annulation.html" style="min-height: 48px; font-size: 14px; font-weight: 700; color: #475165">Cancel my ticket</a>
+<span style="display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #475165"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Bookmark this page to find your ticket again.</span>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:360,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+
+
+</body></html>

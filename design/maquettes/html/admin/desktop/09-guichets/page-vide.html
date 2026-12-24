@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>AD3 — Counters</title>
+<script src="../../../assets/composants.js"></script>
+<script src="../../../assets/support.js"></script>
+<link rel="stylesheet" href="../../../assets/plus-jakarta-sans.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F3F5F8}
+*{box-sizing:border-box}
+a{color:#00224F}
+.tn{font-variant-numeric:tabular-nums}
+.card{background:#FFFFFF;border:1px solid #DDE2EA;border-radius:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;border:0}
+.btn:focus-visible,.sw:focus-visible,.in:focus-visible{outline:3px solid #6C9BEA;outline-offset:2px}
+.b1{background:#00224F;color:#FFFFFF}
+.b1:hover{background:#0B3A7A;color:#FFFFFF}
+.b1[disabled]{background:#C9D0DB;color:#3E4A5E;cursor:not-allowed}
+.b2{background:#FFFFFF;color:#172033;border:1px solid #C9D0DB}
+.b2:hover{background:#F6F8FB}
+.bs{min-height:36px;padding:0 12px;font-size:13px}
+.seg{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;border:0;cursor:pointer}
+.side{width:248px;flex:none;display:flex}
+@media (max-width:900px){.side{display:none}}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{height:42px;padding:0 16px;background:#F6F8FB;text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5E6878;white-space:nowrap;border-bottom:1px solid #ECEFF3}
+td{height:60px;padding:0 16px;border-bottom:1px solid #ECEFF3;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800}
+.sw{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:#172033;cursor:pointer}
+.trk{position:relative;width:46px;height:26px;border-radius:999px;flex:none}
+.knob{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.lb{font-size:14px;font-weight:700;color:#172033}
+.in{width:100%;min-height:46px;padding:0 14px;border:1px solid #C9D0DB;border-radius:10px;font-family:inherit;font-size:15px;color:#172033;background:#FFFFFF}
+.hint{font-size:13px;color:#5E6878}
+.sk{background:linear-gradient(90deg,#E4E8EE 0%,#EEF1F5 50%,#E4E8EE 100%);background-size:200% 100%;animation:sqsh 1.4s ease-in-out infinite;border-radius:8px}
+@keyframes sqsh{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#FFFFFF;animation:sqspin .8s linear infinite}
+@keyframes sqspin{to{transform:rotate(360deg)}}
+.slide{animation:sqsl .25s ease-out}
+@keyframes sqsl{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; background: #F3F5F8; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; color: #172033; position: relative">
+<div class="side"><dc-import name="AdminSidebar" active="counters" hint-size="248px,100%"></dc-import></div>
+
+<main style="flex: 1; min-width: 0; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1240px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; color: #00224F">Counters</h1>
+<p style="margin: 0; font-size: 15px; color: #5E6878">Where agents work. Each counter calls visitors for one service.</p>
+</div>
+<sc-if value="{{canAdd}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn b1" sc-camel-on-click="{{openAdd}}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add counter</button></sc-if>
+<sc-if value="{{noService}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn b1" disabled="" aria-describedby="ns-msg">Add counter</button></sc-if>
+</div>
+
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div class="card" aria-busy="true" style="padding: 20px; display: flex; flex-direction: column; gap: 14px"><div class="sk" style="height: 42px"></div><div class="sk" style="height: 46px"></div><div class="sk" style="height: 46px"></div><div class="sk" style="height: 46px"></div></div>
+</sc-if>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="border-style: dashed; border-color: #C9D0DB; padding: 56px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span style="display: inline-flex; width: 64px; height: 64px; border-radius: 18px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v10H3z"></path><path d="M6 10V5h12v5M8 15h3"></path></svg></span>
+<b style="font-size: 18px; color: #00224F">No counter yet.</b>
+<span style="font-size: 15px; color: #5E6878">Add a counter so agents can start calling visitors.</span>
+<button type="button" class="btn b1" sc-camel-on-click="{{openAdd}}" style="margin-top: 6px">Add counter</button>
+</div>
+</sc-if>
+
+<sc-if value="{{noService}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="border-style: dashed; border-color: #C9D0DB; padding: 56px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span style="display: inline-flex; width: 64px; height: 64px; border-radius: 18px; background: #FEF0E1; color: #9A3D00; align-items: center; justify-content: center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"></path><path d="m3 13 9 5 9-5"></path></svg></span>
+<b id="ns-msg" style="font-size: 18px; color: #00224F">Create a service first.</b>
+<span style="font-size: 15px; color: #5E6878">A counter needs a service to call visitors for.</span>
+<a class="btn b1" href="../../../admin/desktop/08-services/page.html" style="margin-top: 6px">Go to Services<svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</sc-if>
+
+<sc-if value="{{isNormal}}" hint-placeholder-val="{{ true }}">
+<section class="card" style="overflow: hidden">
+<div class="tw">
+<sc-raw-table>
+<sc-raw-thead><sc-raw-tr><sc-raw-th>Name</sc-raw-th><sc-raw-th>Service</sc-raw-th><sc-raw-th>Status</sc-raw-th><sc-raw-th>Agent now</sc-raw-th><sc-raw-th class="r">Actions</sc-raw-th></sc-raw-tr></sc-raw-thead>
+<sc-raw-tbody>
+<sc-for list="{{rows}}" as="c" hint-placeholder-count="5">
+<sc-raw-tr style="{{c.rowStyle}}">
+<sc-raw-td><span style="display: inline-flex; align-items: center; gap: 12px"><span style="display: inline-flex; width: 32px; height: 32px; border-radius: 9px; background: {{c.numBg}}; color: #FFFFFF; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">{{c.n}}</span><b style="font-size: 15px">{{c.name}}</b></span></sc-raw-td>
+<sc-raw-td><span style="display: inline-flex; align-items: center; gap: 8px; color: #3E4A5E"><i style="display: inline-flex; width: 24px; height: 24px; border-radius: 7px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 800">{{c.prefix}}</i>{{c.service}}</span></sc-raw-td>
+<sc-raw-td><span class="badge" style="{{c.badge}}"><sc-if value="{{c.active}}" hint-placeholder-val="{{ true }}"><span style="width: 7px; height: 7px; border-radius: 50%; background: #00902F"></span></sc-if><sc-if value="{{c.inactive}}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></sc-if>{{c.status}}</span></sc-raw-td>
+<sc-raw-td style="color: {{c.agentColor}}">{{c.agent}}</sc-raw-td>
+<sc-raw-td class="r"><button type="button" class="btn b2 bs" sc-camel-on-click="{{c.edit}}"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Edit</button></sc-raw-td>
+</sc-raw-tr>
+</sc-for>
+</sc-raw-tbody>
+</sc-raw-table>
+</div>
+<div class="tn" style="border-top: 1px solid #ECEFF3; padding: 12px 20px; font-size: 13px; color: #5E6878">{{countLine}}</div>
+</section>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px dashed #C9D0DB">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5E6878">Screen states (mock-up)</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{states}}" as="st" hint-placeholder-count="7">
+<button type="button" class="seg" sc-camel-on-click="{{st.pick}}" style="{{st.style}}">{{st.label}}</button>
+</sc-for>
+</div>
+</div>
+</main>
+
+<sc-if value="{{showPanel}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(0,20,48,.4); display: flex; justify-content: flex-end">
+<form class="slide" role="dialog" aria-labelledby="pn-h" style="width: min(460px, 100%); min-height: 100%; background: #FFFFFF; display: flex; flex-direction: column; box-shadow: -16px 0 40px rgba(0,20,48,.18)">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; border-bottom: 1px solid #ECEFF3">
+<h2 id="pn-h" style="margin: 0; font-size: 20px; font-weight: 800; color: #00224F">{{panelTitle}}</h2>
+<button type="button" sc-camel-on-click="{{closePanel}}" aria-label="Close" style="display: inline-flex; width: 40px; height: 40px; border: 0; border-radius: 10px; background: #F3F5F8; color: #3E4A5E; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label class="lb" for="c-name">Name <span style="color: #B42318">*</span></label>
+<input class="in" id="c-name" type="text" value="{{fName}}" placeholder="For example: Counter 6">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label class="lb" for="c-svc">Service <span style="color: #B42318">*</span></label>
+<div style="position: relative">
+<sc-raw-select class="in" id="c-svc" style="appearance: none; -webkit-appearance: none; padding-right: 40px">
+<option>Consultation (C)</option>
+<option>Pharmacy (P)</option>
+<option>Laboratory (L)</option>
+<option>Cashier (K)</option>
+</sc-raw-select>
+<svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#3E4A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 14px; top: 14px; pointer-events: none"><path d="m6 9 6 6 6-6"></path></svg>
+</div>
+<span class="hint">The agent at this counter calls visitors for this service.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid #DDE2EA; border-radius: 12px; background: #FAFBFC">
+<button type="button" class="sw" role="switch" aria-checked="{{fActiveAria}}" sc-camel-on-click="{{toggleActive}}"><span class="trk" style="background: {{fTrack}}"><span class="knob" style="left: {{fKnob}}"></span></span>{{fActiveLabel}}</button>
+<span class="hint">Inactive counters are hidden from agents.</span>
+</div>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 10px; padding: 18px 24px; border-top: 1px solid #ECEFF3; background: #FAFBFC">
+<button type="button" class="btn b2" sc-camel-on-click="{{closePanel}}">Cancel</button>
+<sc-if value="{{notSaving}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn b1" sc-camel-on-click="{{save}}" style="min-width: 120px">Save</button></sc-if>
+<sc-if value="{{saving}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn b1" disabled="" aria-busy="true" style="min-width: 120px; background: #00224F; color: #FFFFFF; cursor: progress"><span class="spin"></span>Saving…</button></sc-if>
+</div>
+</form>
+</div>
+</sc-if>
+
+<sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
+<div role="{{toastRole}}" style="position: absolute; right: 24px; bottom: 24px; width: min(400px, calc(100% - 48px)); display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: 14px; background: #1A2333; color: #FFFFFF; box-shadow: 0 14px 34px rgba(0,20,48,.28)">
+<span style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: {{toastColor}}; align-items: center; justify-content: center; flex: none"><sc-if value="{{toastOk}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if><sc-if value="{{toastErr}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"></path></svg></sc-if></span>
+<span style="flex: 1; font-size: 14px; font-weight: 600">{{toast}}</span>
+<button type="button" sc-camel-on-click="{{closeToast}}" aria-label="Close message" style="display: inline-flex; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #C9D2E0; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;table&quot;,&quot;add&quot;,&quot;saving&quot;,&quot;error&quot;,&quot;loading&quot;,&quot;empty&quot;,&quot;noservice&quot;],&quot;default&quot;:&quot;empty&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:960}}">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = this.preset((props && props.state) || "table"); }
+  base() {
+    return [["1", "Counter 1", "C", "Consultation", true, "Tchoupo Arnaud"], ["2", "Counter 2", "C", "Consultation", true, "Mbah Clarisse"], ["3", "Counter 3", "P", "Pharmacy", true, "Ngono Brenda"], ["4", "Counter 4", "L", "Laboratory", true, ""], ["5", "Counter 5", "K", "Cashier", true, ""], ["6", "Counter 6", "C", "Consultation", false, ""]];
+  }
+  preset(p) {
+    var s = { preset: p, mode: "normal", list: this.base(), panel: null, edit: -1, fActive: true, saving: false, toast: "", toastErr: false };
+    if (p === "add") { s.panel = "add"; }
+    if (p === "saving") { s.panel = "edit"; s.edit = 5; s.fActive = false; s.saving = true; }
+    if (p === "error") { s.toast = "Service unavailable, please try again"; s.toastErr = true; }
+    if (p === "loading") { s.mode = "loading"; }
+    if (p === "empty") { s.mode = "empty"; }
+    if (p === "noservice") { s.mode = "noservice"; }
+    return s;
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var ed = s.edit >= 0 ? s.list[s.edit] : null;
+    var act = s.list.filter(function (x) { return x[4]; }).length;
+    var labels = [["table", "Table"], ["add", "Add form"], ["saving", "Saving"], ["error", "Error toast"], ["loading", "Loading"], ["empty", "Empty"], ["noservice", "No service yet"]];
+    return {
+      isLoading: s.mode === "loading", isEmpty: s.mode === "empty", noService: s.mode === "noservice", isNormal: s.mode === "normal",
+      canAdd: s.mode !== "noservice",
+      countLine: s.list.length + " counters · " + act + " active",
+      rows: s.list.map(function (x, i) {
+        return {
+          n: x[0], name: x[1], prefix: x[2], service: x[3], active: x[4], inactive: !x[4], status: x[4] ? "Active" : "Inactive",
+          numBg: x[4] ? "#00224F" : "#8A94A6",
+          badge: x[4] ? "background: #E3F4E8; color: #00611F;" : "background: #ECEFF3; color: #3E4A5E;",
+          rowStyle: x[4] ? "" : "background: #FAFBFC;",
+          agent: x[5] || (x[4] ? "Free" : "—"), agentColor: x[5] ? "#172033" : "#5E6878",
+          edit: function () { self.setState({ panel: "edit", edit: i, fActive: x[4], saving: false, toast: "" }); }
+        };
+      }),
+      showPanel: !!s.panel, panelTitle: s.panel === "add" ? "Add counter" : "Edit counter",
+      fName: ed ? ed[1] : "",
+      fActiveAria: s.fActive ? "true" : "false", fActiveLabel: s.fActive ? "Active" : "Inactive",
+      fTrack: s.fActive ? "#00902F" : "#B7C0CD", fKnob: s.fActive ? "23px" : "3px",
+      toggleActive: function () { self.setState({ fActive: !self.state.fActive }); },
+      saving: s.saving, notSaving: !s.saving,
+      openAdd: function () { self.setState({ panel: "add", edit: -1, fActive: true, saving: false, toast: "", mode: "normal" }); },
+      closePanel: function () { self.setState({ panel: null, saving: false }); },
+      save: function () {
+        self.setState({ saving: true });
+        setTimeout(function () {
+          var st = self.state, l = st.list.slice();
+          if (st.edit >= 0) { l[st.edit] = l[st.edit].slice(); l[st.edit][4] = st.fActive; }
+          self.setState({ list: l, saving: false, panel: null, toast: "Counter saved.", toastErr: false });
+        }, 900);
+      },
+      showToast: !!s.toast, toast: s.toast, toastOk: !s.toastErr, toastErr: s.toastErr,
+      toastRole: s.toastErr ? "alert" : "status", toastColor: s.toastErr ? "#B42318" : "#00902F",
+      closeToast: function () { self.setState({ toast: "" }); },
+      states: labels.map(function (l) {
+        return { label: l[1], style: l[0] === s.preset ? "background: #00224F; color: #FFFFFF;" : "background: #E4E8EE; color: #3E4A5E;", pick: function () { self.setState(self.preset(l[0])); } };
+      })
+    };
+  }
+}
+</script>
+
+
+</body></html>

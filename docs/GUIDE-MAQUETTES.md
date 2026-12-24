@@ -2,7 +2,7 @@
 
 Ce guide explique comment utiliser les maquettes de SmartQueue.
 Une maquette est le dessin d'un écran, fait avant le code.
-Les fichiers sont dans [design/maquettes/](../design/maquettes/README.md).
+Les fichiers sont dans [design/maquettes/](../design/maquettes/README.md). Ce guide décrit la version 1.1.
 
 **Règle principale : PNG = l'apparence, HTML = les valeurs exactes.**
 
@@ -10,7 +10,7 @@ Les fichiers sont dans [design/maquettes/](../design/maquettes/README.md).
 
 ```text
 design/maquettes/
-  README.md            tableau des 18 écrans et points à confirmer
+  README.md            tableau des 18 écrans et corrections de la version 1.1
   manifest.json        la même liste, pour les outils et les agents IA
   tokens.md            couleurs, polices, tailles, coins, ombres
   components/          les composants partagés
@@ -64,7 +64,7 @@ Les PNG sont en taille double. Un écran de 360 px fait 720 px de large. Ne mesu
 
 Un composant est un morceau d'écran réutilisé, comme un bouton.
 
-- **La planche officielle gagne.** C'est `components/fondations.png`. Si un écran est différent, suivez la planche. Exception : les points de la partie 7, que l'équipe doit décider.
+- **La planche officielle gagne.** C'est `components/fondations.png`. Si un écran est différent, suivez la planche. Exception : les détails notés à la fin de la partie 7. Demandez pour ceux-là.
 - **Construisez chaque composant une seule fois, puis réutilisez-le.** Ne copiez pas le code d'un bouton dans chaque page.
 - Avant de créer un composant, regardez s'il existe déjà dans `frontend/src/components/`. Le ticket SQ-11 crée les composants partagés.
 
@@ -206,23 +206,30 @@ Dans `manifest.json`, la liste `exits` dit où va chaque bouton. Exemple pour l'
 
 Le nombre est le numéro de l'écran d'arrivée. La même liste est dans le tableau du README.
 
-## 7. Les 8 points à confirmer
+## 7. La version 1.1
 
-Les maquettes ne disent pas toujours la même chose. Le détail est dans le [README des maquettes](../design/maquettes/README.md#points-à-confirmer).
+Les 8 points à confirmer de la version 1.0 sont résolus. La liste est dans le [README des maquettes](../design/maquettes/README.md#version-11).
 
-| N° | Sujet | État |
-|---|---|---|
-| 1 | Couleurs du bloc « Now calling » sur la TV | à confirmer |
-| 2 | Taille du ticket sur la TV : 260 ou 250 px | à confirmer |
-| 3 | Hauteur de « Call next » : 88, 96 ou 112 px | à confirmer |
-| 4 | Couleur « Absent » : rouge ou orange | à confirmer |
-| 5 | Aspect d'un guichet occupé dans l'écran 05 | à confirmer |
-| 6 | Erreur de champ du formulaire guichet, non dessinée | à confirmer |
-| 7 | Hauteur de « Cancel my ticket » : 44 ou 48 px | à confirmer |
-| 8 | Petits textes de la TV sous 32 px | à confirmer |
+Les valeurs à utiliser :
 
-Votre ticket touche un de ces points ? Posez la question dans le ticket et attendez la réponse.
-Quand l'équipe décide, écrivez la décision dans le README des maquettes et dans ce tableau.
+| Sujet | Valeur |
+|---|---|
+| Statut « Absent » | rouge : texte `#A3241A` sur `#FDECEA`, bordure du bouton `#F3B8B2`. Plus d'orange |
+| Bouton de danger | `#B42318` |
+| Vert de la TV | Green 700, `#007A2E` |
+| TV | ticket 250 px, guichet 120 px, aucun texte sous 32 px |
+| « Call next » | 112 px de haut sur ordinateur, 96 px sur tablette |
+| Lien secondaire du visiteur, comme « Cancel my ticket » | 48 px de haut au minimum |
+| Guichet occupé (écran 05) | bordure en tirets, numéro gris, « In use · <nom> », pas de clic |
+
+L'écran 09 a maintenant deux états d'erreur :
+
+| Fichier dans `admin/desktop/09-guichets/` | Ce qu'il montre |
+|---|---|
+| `page-erreur-serveur.png` | la notification « Service unavailable, please try again ». Dans la version 1.0, cette image s'appelait `page-formulaire-erreur.png` |
+| `page-formulaire-erreur.png` | le formulaire, avec le champ « Name » en erreur. C'est une nouvelle image |
+
+Quelques détails des fichiers ne suivent pas encore ces valeurs. Ils sont [dans le README](../design/maquettes/README.md#détails-encore-visibles-dans-les-fichiers-11). Si votre ticket touche un de ces détails, posez la question dans le ticket.
 
 ## 8. Un écran manque ou n'est pas clair
 

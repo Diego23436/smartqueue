@@ -76,9 +76,9 @@ Règles entre les services :
 
 Règles de l'API :
 
-- Les routes commencent par `/api/v1`. Voir l'écart 3 de la partie 14.
+- Les routes commencent par `/api/office/...` et `/api/ticket/...`. Il n'y a pas de numéro de version dans la version 1 (décision 3).
 - Le téléphone, le poste agent et la TV relisent les données toutes les 3 secondes (polling).
-- Une erreur a la forme `{ code, message, requestId }`. L'écran montre `message` sans le changer. Voir l'écart 2.
+- Une erreur a la forme `{ "code", "message", "requestId" }`. L'écran montre `message` sans le changer (décision 2).
 
 ### Les documents de référence
 
@@ -87,10 +87,9 @@ Règles de l'API :
 
 À savoir quand vous les lisez :
 
-- **Tests en TypeScript.** Le SRS montre des exemples de tests en TypeScript (Jest, Supertest) et cite Zod. Il faut les réécrire en Python. Les règles testées restent les mêmes.
-- **Kubernetes.** Le SRS dit que Kubernetes est demandé par le cours. C'est une erreur, corrigée dans le SRS en ligne. La copie PDF de ce dépôt a encore l'ancienne phrase. Le cours demande des microservices.
-- **Kubernetes partout dans l'architecture.** Le document d'architecture montre un cluster Kubernetes. Notre plan est Docker Compose. Kubernetes est la petite étape finale.
-- **GitLab CI.** Le SRS montre un exemple GitLab CI. Nous utilisons GitHub.
+- **Le SRS est à jour.** Les 11 décisions de l'équipe sont dans sa partie 4.3. Les tests finaux sont dans sa partie 9.3.
+- **Le document d'architecture est plus ancien.** Il montre encore `/api/v1`, Argon2id, une session de 15 minutes, TypeScript, GitLab et un cluster Kubernetes. Si une ligne est différente, les 11 décisions de la [partie 14](#14-les-11-décisions) s'appliquent.
+- **Déploiement.** Docker Compose d'abord ; Kubernetes en petite étape finale, à confirmer avec l'enseignant.
 
 ## 4. Le dépôt
 
@@ -147,7 +146,7 @@ services/
 ## 5. Les 18 écrans
 
 Les images sont dans [design/maquettes/](../design/maquettes/README.md). Le mode d'emploi est dans [GUIDE-MAQUETTES.md](GUIDE-MAQUETTES.md).
-Les URL sont des propositions, à confirmer. La colonne « Ticket » vient de GitHub.
+Les URL sont des propositions, à confirmer, sauf `/agent` pour l'écran 06 (décision 9). La colonne « Ticket » vient de GitHub.
 
 | N° | Écran | Code | URL | Ticket |
 |---|---|---|---|---|
@@ -242,7 +241,7 @@ La liste complète est dans la [Definition of Done](../CONTRIBUTING.md#definitio
 - Chaque règle de sécurité a un test avec un utilisateur autorisé et un test avec un utilisateur refusé.
 - Services Python : `make lint` et `make test`.
 - Front-end : `npm run lint` et `npm test -- --run` (quand le squelette sera dans `main`).
-- Les exemples TypeScript du SRS sont à réécrire en Python.
+- Le [SRS](architecture/smartqueue-software-requirements-specification.pdf) donne un exemple de test avec pytest (partie 9.1) et les tests finaux TC-01 à TC-12 (partie 9.3).
 
 ## 11. La CI/CD et le déploiement
 
@@ -277,9 +276,12 @@ Ces règles sont l'objectif du projet. Elles ne sont pas encore codées.
 **Les accès**
 
 - Chaque service vérifie le rôle sur chaque route admin.
-- Une personne qui n'est pas admin reçoit 404.
+- Une personne qui n'est pas admin reçoit 404 sur une route admin.
 - Les administrateurs utilisent la double authentification.
-- Le lien d'un visiteur contient un code aléatoire. Les identifiants sont des UUID (codes uniques impossibles à deviner).
+- Le lien d'un visiteur contient toujours un jeton aléatoire, jamais le numéro du ticket. Dans la base, les identifiants peuvent être des nombres entiers.
+- La session est un jeton valable 8 heures, dans un cookie httpOnly (un cookie que le JavaScript ne peut pas lire). Un administrateur est déconnecté après 30 minutes sans action.
+- Le guichet de « Call next » est lu par le serveur dans la session de l'agent.
+- La TV lit ses données avec une clé d'affichage en lecture seule.
 
 **Les secrets**
 
@@ -296,7 +298,7 @@ Ces règles sont l'objectif du projet. Elles ne sont pas encore codées.
 
 **Les mots de passe**
 
-- Ils sont stockés avec Argon2id ou bcrypt. Le choix est à définir.
+- Ils sont stockés avec bcrypt.
 - Après 5 essais, il y a une pause de 15 minutes.
 - Le message est le même pour un mauvais e-mail et un mauvais mot de passe.
 - Un mot de passe temporaire est changé à la première connexion.
@@ -326,24 +328,26 @@ Un agent IA doit :
 4. Ne jamais ajouter de ligne Co-Authored-By. Ne jamais citer Claude ou une IA dans un commit ou une pull request.
 5. Ne jamais commiter un secret. Ne jamais pousser directement sur `main`.
 
-## 14. Les écarts à régler
+## 14. Les 11 décisions
 
-Les règles de ce document, le SRS, les tickets et le code ne disent pas toujours la même chose.
-**Décision pour chaque ligne : à définir.** Si votre ticket touche une ligne, demandez avant de coder.
+Les règles, le SRS, les tickets et le code n'étaient pas toujours d'accord. L'équipe a décidé.
+Ces décisions sont aussi dans la partie 4.3 du [SRS](architecture/smartqueue-software-requirements-specification.pdf).
 
-| N° | Sujet | Règles, SRS ou maquettes | Tickets ou code |
+| N° | Sujet | Décision | Ce qui est différent aujourd'hui |
 |---|---|---|---|
-| 1 | Refus d'une personne non admin | 404 | 403 (SQ-08, SQ-14, SQ-20) |
-| 2 | Format d'une erreur | `code`, `message`, `requestId` | `error`, `message` (`ticket-service`, SQ-04) |
-| 3 | Début des URL de l'API | `/api/v1/...` | `/api/office` et `/api/ticket` (SQ-06) |
-| 4 | Identifiants | UUID | nombres entiers (branche SQ-07) |
-| 5 | Stockage des mots de passe | Argon2id ou bcrypt | fonction par défaut de Werkzeug (SQ-08) |
-| 6 | Session | 15 minutes, puis renouvellement par cookie protégé | un jeton de 8 heures, dans `sessionStorage` (SQ-08, SQ-16) |
-| 7 | Guichet pour « Call next » | lu dans la session, sur le serveur | envoyé par le navigateur (SQ-13) |
-| 8 | Accès aux données de la TV | clé de lecture | route publique (SQ-13) |
-| 9 | URL de l'écran 06 | `/agent` | `/agent/counter` (pull request 31) |
-| 10 | Tests finaux | le SRS du dépôt n'a pas de tests TC-01 à TC-12 | SQ-24 demande ces tests |
-| 11 | « Technical Guide » | absent du dépôt | cité par plusieurs tickets |
+| 1 | Personne non admin sur une route admin | 404 | les tickets SQ-08, SQ-14 et SQ-20 disent 403 |
+| 2 | Format d'une erreur | `{ "code", "message", "requestId" }`. L'écran montre `message` tel quel | `ticket-service` et SQ-04 utilisent `error` et `message` |
+| 3 | URL de l'API | `/api/office/...` et `/api/ticket/...`, comme dans les tickets. Pas de numéro de version dans la version 1 | le document d'architecture montre `/api/v1` |
+| 4 | Identifiants | nombres entiers permis dans la base. Le lien du visiteur utilise toujours un jeton aléatoire, jamais le numéro du ticket | rien |
+| 5 | Stockage des mots de passe | bcrypt | SQ-08 utilise la fonction par défaut de Werkzeug |
+| 6 | Session | un jeton valable 8 heures, dans un cookie httpOnly. Un administrateur est déconnecté après 30 minutes sans action | SQ-08 et SQ-16 gardent le jeton dans `sessionStorage` |
+| 7 | Guichet pour « Call next » | lu par le serveur dans la session de l'agent. Jamais envoyé par le navigateur | SQ-13 l'envoie depuis le navigateur |
+| 8 | Données de la TV | clé d'affichage en lecture seule | SQ-13 a une route publique |
+| 9 | URL de l'écran 06 | `/agent` | la pull request 31 utilise `/agent/counter` |
+| 10 | Tests finaux TC-01 à TC-12 | ils sont dans la partie 9.3 du SRS | le ticket SQ-24 dit « section 10 », mais les tests sont dans la partie 9.3 |
+| 11 | Technical Guide | document interne, gardé hors du dépôt public. Il est partagé en privé avec l'équipe | plusieurs tickets le citent |
+
+Quand le code du Technical Guide ne suit pas les 11 décisions (format des erreurs, stockage des mots de passe, jeton en sessionStorage, guichet envoyé par le navigateur, données TV publiques), ce sont les 11 décisions qui s'appliquent.
 
 Ces règles n'ont pas encore de ticket :
 

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>AD4 · Reset password — — Agents</title>
+<script src="../../../assets/composants.js"></script>
+<script src="../../../assets/support.js"></script>
+<link rel="stylesheet" href="../../../assets/jetbrains-mono.css">
+<link rel="stylesheet" href="../../../assets/plus-jakarta-sans.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F3F5F8}
+*{box-sizing:border-box}
+a{color:#00224F}
+.tn{font-variant-numeric:tabular-nums}
+.card{background:#FFFFFF;border:1px solid #DDE2EA;border-radius:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;border:0}
+.btn:focus-visible,.in:focus-visible,.rd:focus-within{outline:3px solid #6C9BEA;outline-offset:2px}
+.b1{background:#00224F;color:#FFFFFF}
+.b1:hover{background:#0B3A7A;color:#FFFFFF}
+.b2{background:#FFFFFF;color:#172033;border:1px solid #C9D0DB}
+.b2:hover{background:#F6F8FB}
+.bd{background:#B42318;color:#FFFFFF}
+.bd:hover{background:#951C13}
+.bs{min-height:36px;padding:0 12px;font-size:13px}
+.bdo{background:#FFFFFF;color:#B42318;border:1px solid #F0B8B2}
+.bdo:hover{background:#FFF5F4}
+.bgo{background:#FFFFFF;color:#00611F;border:1px solid #A9DDB8}
+.bgo:hover{background:#F2FAF4}
+.seg{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;border:0;cursor:pointer}
+.side{width:248px;flex:none;display:flex}
+@media (max-width:900px){.side{display:none}}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{height:42px;padding:0 16px;background:#F6F8FB;text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5E6878;white-space:nowrap;border-bottom:1px solid #ECEFF3}
+td{height:64px;padding:0 16px;border-bottom:1px solid #ECEFF3;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800}
+.lb{font-size:14px;font-weight:700;color:#172033}
+.in{width:100%;min-height:46px;padding:0 14px;border:1px solid #C9D0DB;border-radius:10px;font-family:inherit;font-size:15px;color:#172033;background:#FFFFFF}
+.hint{font-size:13px;color:#5E6878}
+.rd{flex:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:700}
+.rd input{width:18px;height:18px;margin:0;accent-color:#00224F}
+.sk{background:linear-gradient(90deg,#E4E8EE 0%,#EEF1F5 50%,#E4E8EE 100%);background-size:200% 100%;animation:sqsh 1.4s ease-in-out infinite;border-radius:8px}
+@keyframes sqsh{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#FFFFFF;animation:sqspin .8s linear infinite}
+@keyframes sqspin{to{transform:rotate(360deg)}}
+.slide{animation:sqsl .25s ease-out}
+@keyframes sqsl{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; background: #F3F5F8; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; color: #172033; position: relative">
+<div class="side"><dc-import name="AdminSidebar" active="agents" hint-size="248px,100%"></dc-import></div>
+
+<main style="flex: 1; min-width: 0; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1240px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; color: #00224F">Agents</h1>
+<p style="margin: 0; font-size: 15px; color: #5E6878">Staff accounts. Agents work at a counter, administrators manage the office.</p>
+</div>
+<button type="button" class="btn b1" sc-camel-on-click="{{openAdd}}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg>Add agent</button>
+</div>
+
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div class="card" aria-busy="true" style="padding: 20px; display: flex; flex-direction: column; gap: 14px"><div class="sk" style="height: 42px"></div><div class="sk" style="height: 50px"></div><div class="sk" style="height: 50px"></div><div class="sk" style="height: 50px"></div></div>
+</sc-if>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="border-style: dashed; border-color: #C9D0DB; padding: 56px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span style="display: inline-flex; width: 64px; height: 64px; border-radius: 18px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center"><svg width="30" height="30" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg></span>
+<b style="font-size: 18px; color: #00224F">No agent yet.</b>
+<span style="font-size: 15px; color: #5E6878">Add the people who will call visitors at the counters.</span>
+<button type="button" class="btn b1" sc-camel-on-click="{{openAdd}}" style="margin-top: 6px">Add agent</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isNormal}}" hint-placeholder-val="{{ true }}">
+<section class="card" style="overflow: hidden">
+<div class="tw">
+<sc-raw-table>
+<sc-raw-thead><sc-raw-tr><sc-raw-th>Full name</sc-raw-th><sc-raw-th>Email</sc-raw-th><sc-raw-th>Role</sc-raw-th><sc-raw-th>Status</sc-raw-th><sc-raw-th class="r">Actions</sc-raw-th></sc-raw-tr></sc-raw-thead>
+<sc-raw-tbody>
+<sc-for list="{{rows}}" as="u" hint-placeholder-count="6">
+<sc-raw-tr style="{{u.rowStyle}}">
+<sc-raw-td><span style="display: inline-flex; align-items: center; gap: 12px"><span style="display: inline-flex; width: 36px; height: 36px; border-radius: 50%; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; {{u.avatar}}">{{u.init}}</span><b style="font-size: 15px; color: {{u.nameColor}}">{{u.name}}</b></span></sc-raw-td>
+<sc-raw-td style="color: #3E4A5E">{{u.email}}</sc-raw-td>
+<sc-raw-td><span class="badge" style="{{u.roleBadge}}"><sc-if value="{{u.isAdmin}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></sc-if>{{u.role}}</span></sc-raw-td>
+<sc-raw-td><span class="badge" style="{{u.statusBadge}}"><sc-if value="{{u.active}}" hint-placeholder-val="{{ true }}"><span style="width: 7px; height: 7px; border-radius: 50%; background: #00902F"></span></sc-if><sc-if value="{{u.disabled}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg></sc-if>{{u.status}}</span></sc-raw-td>
+<sc-raw-td class="r"><span style="display: inline-flex; gap: 8px">
+<button type="button" class="btn b2 bs" sc-camel-on-click="{{u.edit}}"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Edit</button>
+<a class="btn b2 bs" href="../../../admin/desktop/10-agents/page-dialogue-reinitialisation.html" title="Reset password"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"></path></svg>Reset</a>
+<sc-if value="{{u.canDisable}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn bdo bs" sc-camel-on-click="{{u.disable}}" style="min-width: 88px">Disable</button></sc-if>
+<sc-if value="{{u.canEnable}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn bgo bs" sc-camel-on-click="{{u.enable}}" style="min-width: 88px">Enable</button></sc-if>
+<sc-if value="{{u.isSelf}}" hint-placeholder-val="{{ false }}"><span class="btn bs" style="min-width: 88px; color: #5E6878; font-weight: 600; cursor: default">You</span></sc-if>
+</span></sc-raw-td>
+</sc-raw-tr>
+</sc-for>
+</sc-raw-tbody>
+</sc-raw-table>
+</div>
+<div class="tn" style="border-top: 1px solid #ECEFF3; padding: 12px 20px; font-size: 13px; color: #5E6878">{{countLine}}</div>
+</section>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px dashed #C9D0DB">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5E6878">Screen states (mock-up) — buttons also work</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{states}}" as="st" hint-placeholder-count="7">
+<button type="button" class="seg" sc-camel-on-click="{{st.pick}}" style="{{st.style}}">{{st.label}}</button>
+</sc-for>
+</div>
+</div>
+</main>
+
+<sc-if value="{{showPanel}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(0,20,48,.4); display: flex; justify-content: flex-end">
+<form class="slide" role="dialog" aria-labelledby="pn-h" style="width: min(480px, 100%); min-height: 100%; background: #FFFFFF; display: flex; flex-direction: column; box-shadow: -16px 0 40px rgba(0,20,48,.18)">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; border-bottom: 1px solid #ECEFF3">
+<h2 id="pn-h" style="margin: 0; font-size: 20px; font-weight: 800; color: #00224F">{{panelTitle}}</h2>
+<button type="button" sc-camel-on-click="{{closePanel}}" aria-label="Close" style="display: inline-flex; width: 40px; height: 40px; border: 0; border-radius: 10px; background: #F3F5F8; color: #3E4A5E; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label class="lb" for="u-name">Full name <span style="color: #B42318">*</span></label>
+<input class="in" id="u-name" type="text" value="{{fName}}" placeholder="For example: Mbah Clarisse">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label class="lb" for="u-mail">Email <span style="color: #B42318">*</span></label>
+<input class="in" id="u-mail" type="email" value="{{fEmail}}" placeholder="name@cliniqueespoir.cm" aria-invalid="{{mailInvalid}}" aria-describedby="u-mail-msg" style="{{mailStyle}}">
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><span id="u-mail-msg" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #B42318"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>This email is already used.</span></sc-if>
+<sc-if value="{{noErr}}" hint-placeholder-val="{{ true }}"><span id="u-mail-msg" class="hint">Used to log in.</span></sc-if>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend class="lb" style="padding: 0; margin-bottom: 8px">Role</legend>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<label class="rd" style="{{rAgent}}"><input type="radio" name="role" checked="{{isAgentRole}}" sc-camel-on-click="{{pickAgent}}">Agent</label>
+<label class="rd" style="{{rAdmin}}"><input type="radio" name="role" checked="{{isAdminRole}}" sc-camel-on-click="{{pickAdmin}}">Administrator</label>
+</div>
+<span class="hint">{{roleHint}}</span>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label class="lb" for="u-pwd">{{pwdLabel}}</label>
+<div style="display: flex; gap: 8px">
+<div style="flex: 1; position: relative">
+<input class="in mono" id="u-pwd" type="text" value="{{pwd}}" style="padding-right: 48px; font-size: 16px; letter-spacing: .04em">
+<button type="button" sc-camel-on-click="{{copy}}" aria-label="Copy password" style="position: absolute; right: 4px; top: 4px; display: inline-flex; width: 38px; height: 38px; border: 0; border-radius: 8px; background: transparent; color: #3E4A5E; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button>
+</div>
+<button type="button" class="btn b2" sc-camel-on-click="{{generate}}"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>Generate</button>
+</div>
+<span class="hint">Give this password to the person directly. Do not send it by SMS.</span>
+</div>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 10px; padding: 18px 24px; border-top: 1px solid #ECEFF3; background: #FAFBFC">
+<button type="button" class="btn b2" sc-camel-on-click="{{closePanel}}">Cancel</button>
+<sc-if value="{{notSaving}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn b1" sc-camel-on-click="{{save}}" style="min-width: 120px">Save</button></sc-if>
+<sc-if value="{{saving}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn b1" disabled="" aria-busy="true" style="min-width: 120px; cursor: progress"><span class="spin"></span>Saving…</button></sc-if>
+</div>
+</form>
+</div>
+</sc-if>
+
+<sc-if value="{{showConfirm}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(0,20,48,.45); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div role="alertdialog" aria-labelledby="cf-h" aria-describedby="cf-d" style="width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(0,20,48,.3)">
+<span style="display: inline-flex; width: 48px; height: 48px; border-radius: 14px; background: #FDECEA; color: #B42318; align-items: center; justify-content: center"><svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg></span>
+<h2 id="cf-h" style="margin: 0; font-size: 20px; font-weight: 800; color: #00224F">Disable {{cName}}?</h2>
+<p id="cf-d" style="margin: 0; font-size: 15px; color: #3E4A5E">{{cPron}} will not be able to log in. You can enable the account again later.</p>
+<div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; flex-wrap: wrap">
+<button type="button" class="btn b2" sc-camel-on-click="{{cancelConfirm}}">Keep active</button>
+<button type="button" class="btn bd" sc-camel-on-click="{{doDisable}}">Disable account</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; right: 24px; bottom: 24px; width: min(380px, calc(100% - 48px)); display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: 14px; background: #1A2333; color: #FFFFFF; box-shadow: 0 14px 34px rgba(0,20,48,.28)">
+<span style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: #00902F; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span style="flex: 1; font-size: 14px; font-weight: 600">{{toast}}</span>
+<button type="button" sc-camel-on-click="{{closeToast}}" aria-label="Close message" style="display: inline-flex; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #C9D2E0; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+</sc-if>
+<div style="position: absolute; inset: 0; background: rgba(10,22,44,.55); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div role="dialog" aria-modal="true" style="width: 100%; max-width: 500px; background: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 60px rgba(0,20,48,.35)">
+<span style="display: inline-flex; width: 52px; height: 52px; border-radius: 14px; background: #E4F4E8; color: #00611F; align-items: center; justify-content: center"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"></path></svg></span><h2 style="margin: 0; font-size: 22px; font-weight: 800; color: #00224F">New temporary password for Mbah Clarisse</h2><div style="display: flex; gap: 8px"><span class="mono" style="flex: 1; display: flex; align-items: center; padding: 0 16px; min-height: 52px; border-radius: 12px; background: #F3F5F8; font-size: 20px; font-weight: 700; letter-spacing: .06em; color: #00224F">K7m-pQ2-x9V</span><button type="button" class="btn b2"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>Copy</button></div><ul style="margin: 0; padding-left: 18px; font-size: 14px; color: #3E4A5E; display: flex; flex-direction: column; gap: 4px"><li><b>Shown only now.</b> Give it to her in person.</li><li>She must choose a new password at her next login.</li><li>She is logged out on all her devices.</li></ul><div style="display: flex; justify-content: flex-end"><a class="btn b1" href="../../../admin/desktop/10-agents/page.html">Done</a></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;table&quot;,&quot;add&quot;,&quot;error&quot;,&quot;saving&quot;,&quot;disable&quot;,&quot;loading&quot;,&quot;empty&quot;],&quot;default&quot;:&quot;table&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = this.preset((props && props.state) || "table"); }
+  base() {
+    return [
+      ["Eyenga Patricia", "EP", "patricia@cliniqueespoir.cm", "Administrator", true, "She", true],
+      ["Mbah Clarisse", "MC", "clarisse@cliniqueespoir.cm", "Agent", true, "She", false],
+      ["Tchoupo Arnaud", "TA", "arnaud@cliniqueespoir.cm", "Agent", true, "He", false],
+      ["Ngono Brenda", "NB", "brenda@cliniqueespoir.cm", "Agent", true, "She", false],
+      ["Ekane Samuel", "ES", "samuel@cliniqueespoir.cm", "Agent", true, "He", false],
+      ["Fotso Junior", "FJ", "junior@cliniqueespoir.cm", "Agent", false, "He", false]
+    ];
+  }
+  preset(p) {
+    var s = { preset: p, mode: "normal", list: this.base(), panel: null, edit: -1, role: "Agent", err: false, saving: false, confirm: -1, toast: "", pwd: "Kmb-4827-Rt" };
+    if (p === "add") { s.panel = "add"; }
+    if (p === "error") { s.panel = "add"; s.err = true; }
+    if (p === "saving") { s.panel = "add"; s.saving = true; }
+    if (p === "disable") { s.confirm = 1; }
+    if (p === "loading") { s.mode = "loading"; }
+    if (p === "empty") { s.mode = "empty"; }
+    return s;
+  }
+  makePwd() {
+    var a = "ABCDEFGHJKLMNPQRSTUVWXYZ", b = "abcdefghjkmnpqrstuvwxyz";
+    function r(x) { return x.charAt(Math.floor(Math.random() * x.length)); }
+    return r(a) + r(b) + r(b) + "-" + (1000 + Math.floor(Math.random() * 9000)) + "-" + r(a) + r(b);
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var ed = s.edit >= 0 ? s.list[s.edit] : null;
+    var act = s.list.filter(function (x) { return x[4]; }).length;
+    var isAdm = s.role === "Administrator";
+    var on = "background: #F1F5FB; border: 2px solid #00224F; color: #00224F;", off = "background: #FFFFFF; border: 1px solid #C9D0DB; color: #172033;";
+    var labels = [["table", "Table"], ["add", "Add form"], ["error", "Email already used"], ["saving", "Saving"], ["disable", "Disable confirmation"], ["loading", "Loading"], ["empty", "Empty"]];
+    return {
+      isLoading: s.mode === "loading", isEmpty: s.mode === "empty", isNormal: s.mode === "normal",
+      countLine: s.list.length + " accounts · " + act + " active",
+      rows: s.list.map(function (x, i) {
+        return {
+          name: x[0], init: x[1], email: x[2], role: x[3], isAdmin: x[3] === "Administrator",
+          active: x[4], disabled: !x[4], status: x[4] ? "Active" : "Disabled",
+          avatar: !x[4] ? "background: #ECEFF3; color: #5E6878;" : (x[3] === "Administrator" ? "background: #00224F; color: #FFFFFF;" : "background: #E3F4E8; color: #00611F;"),
+          nameColor: x[4] ? "#172033" : "#5E6878",
+          roleBadge: x[3] === "Administrator" ? "background: #E6ECF5; color: #00224F;" : "background: #F3F5F8; color: #3E4A5E; border: 1px solid #DDE2EA;",
+          statusBadge: x[4] ? "background: #E3F4E8; color: #00611F;" : "background: #FDECEA; color: #9B1C12;",
+          rowStyle: x[4] ? "" : "background: #FAFBFC;",
+          isSelf: x[6], canDisable: x[4] && !x[6], canEnable: !x[4],
+          edit: function () { self.setState({ panel: "edit", edit: i, role: x[3], err: false, saving: false, toast: "" }); },
+          disable: function () { self.setState({ confirm: i, toast: "" }); },
+          enable: function () { var l = self.state.list.slice(); l[i] = l[i].slice(); l[i][4] = true; self.setState({ list: l, toast: x[0] + " can log in again." }); }
+        };
+      }),
+      showPanel: !!s.panel, panelTitle: s.panel === "add" ? "Add agent" : "Edit " + (ed ? ed[0] : ""),
+      fName: ed ? ed[0] : (s.err || s.saving ? "Nkeng Mireille" : ""),
+      fEmail: ed ? ed[2] : (s.err ? "clarisse@cliniqueespoir.cm" : (s.saving ? "mireille@cliniqueespoir.cm" : "")),
+      hasErr: s.err, noErr: !s.err, mailInvalid: s.err ? "true" : "false",
+      mailStyle: s.err ? "border: 2px solid #B42318; background: #FFF8F7;" : "",
+      isAgentRole: !isAdm, isAdminRole: isAdm, rAgent: isAdm ? off : on, rAdmin: isAdm ? on : off,
+      roleHint: isAdm ? "Can manage services, counters and staff accounts." : "Can choose a counter and call visitors.",
+      pickAgent: function () { self.setState({ role: "Agent" }); },
+      pickAdmin: function () { self.setState({ role: "Administrator" }); },
+      pwdLabel: s.panel === "edit" ? "New temporary password (optional)" : "Temporary password",
+      pwd: s.pwd,
+      generate: function () { self.setState({ pwd: self.makePwd() }); },
+      copy: function () { self.setState({ toast: "Password copied." }); },
+      saving: s.saving, notSaving: !s.saving,
+      openAdd: function () { self.setState({ panel: "add", edit: -1, role: "Agent", err: false, saving: false, toast: "", mode: "normal" }); },
+      closePanel: function () { self.setState({ panel: null, err: false, saving: false }); },
+      save: function () {
+        self.setState({ saving: true });
+        setTimeout(function () { self.setState({ saving: false, panel: null, err: false, toast: "Account saved." }); }, 900);
+      },
+      showConfirm: s.confirm >= 0, cName: s.confirm >= 0 ? s.list[s.confirm][0] : "", cPron: s.confirm >= 0 ? s.list[s.confirm][5] : "",
+      cancelConfirm: function () { self.setState({ confirm: -1 }); },
+      doDisable: function () { var i = self.state.confirm, l = self.state.list.slice(); l[i] = l[i].slice(); l[i][4] = false; self.setState({ list: l, confirm: -1, toast: l[i][0] + " is disabled." }); },
+      showToast: !!s.toast, toast: s.toast, closeToast: function () { self.setState({ toast: "" }); },
+      states: labels.map(function (l) {
+        return { label: l[1], style: l[0] === s.preset ? "background: #00224F; color: #FFFFFF;" : "background: #E4E8EE; color: #3E4A5E;", pick: function () { self.setState(self.preset(l[0])); } };
+      })
+    };
+  }
+}
+</script>
+
+
+</body></html>

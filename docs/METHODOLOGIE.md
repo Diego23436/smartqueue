@@ -88,7 +88,6 @@ Règles de l'API :
 À savoir quand vous les lisez :
 
 - **Le SRS est à jour.** Les 11 décisions de l'équipe sont dans sa partie 4.3. Les tests finaux sont dans sa partie 9.3.
-- **Le document d'architecture est plus ancien.** Il montre encore `/api/v1`, Argon2id, une session de 15 minutes, TypeScript, GitLab et un cluster Kubernetes. Si une ligne est différente, les 11 décisions de la [partie 14](#14-les-11-décisions) s'appliquent.
 - **Déploiement.** Docker Compose d'abord ; Kubernetes en petite étape finale, à confirmer avec l'enseignant.
 
 ## 4. Le dépôt
@@ -333,11 +332,13 @@ Un agent IA doit :
 Les règles, le SRS, les tickets et le code n'étaient pas toujours d'accord. L'équipe a décidé.
 Ces décisions sont aussi dans la partie 4.3 du [SRS](architecture/smartqueue-software-requirements-specification.pdf).
 
+Les tickets GitHub SQ-04, SQ-08, SQ-13, SQ-14, SQ-16, SQ-20 et SQ-24 sont encore différents. Si votre ticket est dans cette liste, suivez la décision, pas le ticket.
+
 | N° | Sujet | Décision | Ce qui est différent aujourd'hui |
 |---|---|---|---|
 | 1 | Personne non admin sur une route admin | 404 | les tickets SQ-08, SQ-14 et SQ-20 disent 403 |
 | 2 | Format d'une erreur | `{ "code", "message", "requestId" }`. L'écran montre `message` tel quel | `ticket-service` et SQ-04 utilisent `error` et `message` |
-| 3 | URL de l'API | `/api/office/...` et `/api/ticket/...`, comme dans les tickets. Pas de numéro de version dans la version 1 | le document d'architecture montre `/api/v1` |
+| 3 | URL de l'API | `/api/office/...` et `/api/ticket/...`, comme dans les tickets. Pas de numéro de version dans la version 1 | rien |
 | 4 | Identifiants | nombres entiers permis dans la base. Le lien du visiteur utilise toujours un jeton aléatoire, jamais le numéro du ticket | rien |
 | 5 | Stockage des mots de passe | bcrypt | SQ-08 utilise la fonction par défaut de Werkzeug |
 | 6 | Session | un jeton valable 8 heures, dans un cookie httpOnly. Un administrateur est déconnecté après 30 minutes sans action | SQ-08 et SQ-16 gardent le jeton dans `sessionStorage` |

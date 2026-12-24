@@ -1,6 +1,6 @@
 # Maquettes SmartQueue
 
-Ce dossier contient les maquettes officielles de SmartQueue, version 1.1.
+Ce dossier contient les maquettes officielles de SmartQueue, version 1.2.
 Il y a 92 planches : 18 écrans, leurs variantes et les composants.
 
 **Règle : PNG = l'apparence, HTML = les valeurs exactes.**
@@ -136,6 +136,21 @@ Les pages ont besoin de JavaScript pour s'afficher. Les fichiers nécessaires so
 
 Aucune. Les 92 planches ont une place.
 
+## Version 1.2
+
+Date : 24 décembre 2026. Les 4 derniers détails à confirmer de la version 1.1 sont résolus.
+
+| N° | Sujet | Correction |
+|---|---|---|
+| 1 | Heures des appels récents, écran 14 | 32 px |
+| 2 | « Absent » dans les barres et la légende, écran 07 | rouge `#B42318`. L'orange `#E58A3A` n'existe plus |
+| 3 | Bouton « Absent » de la planche officielle | texte `#A3241A` et bordure `#F3B8B2`, comme dans l'écran 06 |
+| 4 | Bloc « Now calling » de la planche officielle | carte blanche sur Green 700 `#007A2E` |
+
+7 planches ont changé : les fondations, les 4 états de l'écran 07, et 2 états de l'écran 14 (nouvel appel et reconnexion).
+
+L'icône orange du message « Create a service first. » (écran 09) est un avertissement. Ce n'est pas la couleur « Absent ». Elle reste orange.
+
 ## Version 1.1
 
 Date : 24 décembre 2026. Les 8 points à confirmer de la version 1.0 sont résolus.
@@ -152,12 +167,3 @@ Date : 24 décembre 2026. Les 8 points à confirmer de la version 1.0 sont réso
 | 8 | Textes de la TV | 32 px au minimum |
 
 29 planches ont changé. Les autres sont celles de la version 1.0.
-
-### Détails encore visibles dans les fichiers 1.1
-
-Ces détails ne suivent pas toutes les corrections. Ils sont à confirmer avec le designer.
-
-- Écran 14 : les heures des appels récents font 24 px. La règle est de 32 px.
-- Écran 07 : la part « Absent » des barres et sa légende sont encore orange (`#E58A3A`).
-- Bloc « Now calling » : blanc sur vert sur la planche officielle, carte blanche dans l'écran 14.
-- Bouton « Absent » : texte noir et bordure grise sur la planche officielle, texte rouge et bordure rouge dans l'écran 06.

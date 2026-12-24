@@ -1,15 +1,17 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "project": "SmartQueue",
   "sources": {
     "pdf": [
       "SmartQueue — UI mock-ups v1.0-selection.pdf",
       "SmartQueue — UI mock-ups v1.0-selection (1).pdf",
-      "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf"
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf"
     ],
     "html": [
       "SmartQueue — UI mock-ups v1.0.html",
-      "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.html"
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.html",
+      "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.html"
     ]
   },
   "boards": 92,
@@ -1045,8 +1047,8 @@
           "page": "admin/desktop/07-aujourd-hui/page.png",
           "html": "html/admin/desktop/07-aujourd-hui/page.html",
           "source": {
-            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
-            "page": 20
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+            "page": 3
           },
           "sections": [
             {
@@ -1074,8 +1076,8 @@
               "state": "Loading",
               "label": "Chargement",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
-                "page": 21
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+                "page": 4
               },
               "sections": [
                 {
@@ -1091,8 +1093,8 @@
               "state": "Start of day",
               "label": "Début de journée",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
-                "page": 22
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+                "page": 5
               },
               "sections": [
                 {
@@ -1108,8 +1110,8 @@
               "state": "Error",
               "label": "Erreur",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
-                "page": 23
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+                "page": 6
               },
               "sections": [
                 {
@@ -1889,8 +1891,8 @@
           "page": "affichage/tv/14-ecran-salle-attente/page.png",
           "html": "html/affichage/tv/14-ecran-salle-attente/page.html",
           "source": {
-            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
-            "page": 28
+            "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+            "page": 7
           },
           "sections": [
             {
@@ -1956,8 +1958,8 @@
               "state": "Reconnecting",
               "label": "Reconnexion",
               "source": {
-                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
-                "page": 30
+                "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+                "page": 8
               },
               "sections": [
                 {
@@ -2245,7 +2247,7 @@
       "boardTitle": "00 · Foundations & components",
       "html": "html/components/fondations.html",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2290,7 +2292,7 @@
       "description": "Palette officielle avec les codes",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2303,7 +2305,7 @@
       "description": "Tailles et graisses de texte",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2316,7 +2318,7 @@
       "description": "Tous les boutons et leurs états",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2339,7 +2341,7 @@
       "description": "Badges de statut",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2357,7 +2359,7 @@
       "description": "Carte de ticket, état « Waiting »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2372,7 +2374,7 @@
       "description": "Carte de ticket, état « Almost your turn »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2387,7 +2389,7 @@
       "description": "Carte de ticket, état « It's your turn! »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2402,7 +2404,7 @@
       "description": "Carte de ticket, état « Served »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2417,7 +2419,7 @@
       "description": "Carte de ticket, état « Absent »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2432,7 +2434,7 @@
       "description": "Carte de ticket, état « Cancelled »",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2447,7 +2449,7 @@
       "description": "Carte d'un service",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2462,7 +2464,7 @@
       "description": "Champs de formulaire, normal et en erreur",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2481,7 +2483,7 @@
       "description": "Tuile de chiffre du jour",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2496,7 +2498,7 @@
       "description": "Notifications de succès et d'erreur",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2514,7 +2516,7 @@
       "description": "Bandeau de connexion perdue",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2532,7 +2534,7 @@
       "description": "Squelette de chargement",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2554,7 +2556,7 @@
       "description": "Dialogue de confirmation",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2574,7 +2576,7 @@
       "description": "État vide avec une action",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2596,7 +2598,7 @@
       "description": "Blocs de l'écran TV, à 40 %",
       "boardTitle": "00 · Foundations & components",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
         "page": [
           1,
           2
@@ -2715,8 +2717,8 @@
       "description": "Grand bloc de l'appel en cours, TV",
       "boardTitle": "D1 · Waiting-room display — new call",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
-        "page": 28
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": 7
       },
       "usedBy": [
         "14-ecran-salle-attente"
@@ -2727,8 +2729,8 @@
       "description": "Une ligne d'appel récent, TV",
       "boardTitle": "D1 · Waiting-room display — new call",
       "source": {
-        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.1.pdf",
-        "page": 28
+        "pdf": "SmartQueue — UI mock-ups v1.0 - Corrections v1.2.pdf",
+        "page": 7
       },
       "usedBy": [
         "14-ecran-salle-attente"

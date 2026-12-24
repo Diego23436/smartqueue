@@ -105,7 +105,7 @@ tr:last-child td{border-bottom:0}
 <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3E4A5E">
 <span style="display: inline-flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #00902F"></i>Served</span>
 <span style="display: inline-flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #00224F"></i>Waiting</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #E58A3A"></i>Absent</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #B42318"></i>Absent</span>
 <span style="display: inline-flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 3px; background: #B7C0CD"></i>Cancelled</span>
 </div>
 </div>
@@ -117,7 +117,7 @@ tr:last-child td{border-bottom:0}
 <sc-raw-tr>
 <sc-raw-td><span style="display: inline-flex; align-items: center; gap: 10px"><i style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: #E6ECF5; color: #00224F; align-items: center; justify-content: center; font-style: normal; font-size: 13px; font-weight: 800">{{s.prefix}}</i><b>{{s.name}}</b></span></sc-raw-td>
 <sc-raw-td><span class="badge" style="{{s.badge}}"><sc-if value="{{s.open}}" hint-placeholder-val="{{ true }}"><span style="width: 7px; height: 7px; border-radius: 50%; background: #00902F"></span></sc-if><sc-if value="{{s.closed}}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></sc-if>{{s.status}}</span></sc-raw-td>
-<sc-raw-td><div style="display: flex; align-items: center; gap: 10px"><b class="tn" style="width: 26px">{{s.taken}}</b><div role="img" aria-label="{{s.aria}}" style="flex: 1; display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #ECEFF3; min-width: 100px"><span style="width: {{s.wS}}; background: #00902F"></span><span style="width: {{s.wW}}; background: #00224F"></span><span style="width: {{s.wA}}; background: #E58A3A"></span><span style="width: {{s.wC}}; background: #B7C0CD"></span></div></div></sc-raw-td>
+<sc-raw-td><div style="display: flex; align-items: center; gap: 10px"><b class="tn" style="width: 26px">{{s.taken}}</b><div role="img" aria-label="{{s.aria}}" style="flex: 1; display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #ECEFF3; min-width: 100px"><span style="width: {{s.wS}}; background: #00902F"></span><span style="width: {{s.wW}}; background: #00224F"></span><span style="width: {{s.wA}}; background: #B42318"></span><span style="width: {{s.wC}}; background: #B7C0CD"></span></div></div></sc-raw-td>
 <sc-raw-td class="r tn"><b style="color: #00224F">{{s.waiting}}</b></sc-raw-td>
 <sc-raw-td class="r tn">{{s.served}}</sc-raw-td>
 <sc-raw-td class="r tn">{{s.absent}}</sc-raw-td>

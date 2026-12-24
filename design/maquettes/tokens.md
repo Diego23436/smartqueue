@@ -1,7 +1,7 @@
 # Tokens de design
 
 Un token est une valeur de design partagée : une couleur, une taille, une marge.
-Version 1.1 des maquettes. Les valeurs viennent du HTML. « à confirmer » veut dire que le choix n'est pas sûr.
+Version 1.2 des maquettes. Les valeurs viennent du HTML. « à confirmer » veut dire que le choix n'est pas sûr.
 
 ## Couleurs principales
 
@@ -17,9 +17,9 @@ Version 1.1 des maquettes. Les valeurs viennent du HTML. « à confirmer » veut
 | Slate | `#5E6878` | texte secondaire |
 | Line | `#DDE2EA` | bordures |
 | Mist | `#F3F5F8` | fond |
-| Red | `#B42318` | danger, erreurs, boutons de danger |
+| Red | `#B42318` | danger, erreurs, boutons de danger, part « Absent » des barres et de la légende (écran 07) |
 | Red clair | `#FDECEA` | fond des erreurs et du badge « Absent » |
-| Red texte | `#A3241A` | texte « Absent » sur `#FDECEA` |
+| Red texte | `#A3241A` | texte « Absent » : badge sur `#FDECEA`, bouton sur blanc |
 | Red bordure | `#F3B8B2` | bordure du bouton « Absent » |
 | Amber 50 | `#FDF0D2` | bandeau de connexion |
 | Texte sur Amber | `#6B4300` | texte du bandeau de connexion |
@@ -36,8 +36,7 @@ Ces couleurs ne sont pas sur la planche officielle. Leur usage est à confirmer.
 | `#C9D0DB` | bordure des boutons et des champs |
 | `#9FB0CC` | texte clair sur fond navy, points de la file |
 | `#E4E8EE` | bouton désactivé |
-| `#FEF0E1` et `#9A3D00` | icône du message « Create a service first. », écran 09. Plus jamais pour « Absent ». |
-| `#E58A3A` | part « Absent » dans les barres de l'écran 07 (à confirmer : le statut est rouge partout ailleurs) |
+| `#FEF0E1` et `#9A3D00` | icône d'avertissement du message « Create a service first. », écran 09. Ce n'est pas la couleur « Absent ». |
 | `#8A97AD` | numéro d'un guichet occupé |
 | `#F6F8FB` | fond d'un guichet occupé |
 | `#3DBE63` et `#5FD283` | verts du logo sur fond navy |
@@ -67,7 +66,9 @@ Ces couleurs ne sont pas sur la planche officielle. Leur usage est à confirmer.
 |---|---|---|
 | Numéro du ticket | 250 px | 250 px |
 | Guichet | 120 px | 120 px |
-| Plus petit texte | 32 px | 32 px. Reste à corriger : les heures des appels récents font 24 px |
+| Plus petit texte | 32 px | 32 px, heures des appels récents comprises |
+
+Le bloc « Now calling » de la planche officielle est une carte blanche sur Green 700 `#007A2E`.
 
 ## Tailles des boutons et des zones tactiles
 

@@ -2,7 +2,7 @@
 
 Ce guide explique comment utiliser les maquettes de SmartQueue.
 Une maquette est le dessin d'un écran, fait avant le code.
-Les fichiers sont dans [design/maquettes/](../design/maquettes/README.md). Ce guide décrit la version 1.2.
+Les fichiers sont dans [design/maquettes/](../design/maquettes/README.md). Ce guide décrit la version 1.3.
 
 **Règle principale : PNG = l'apparence, HTML = les valeurs exactes.**
 
@@ -10,7 +10,7 @@ Les fichiers sont dans [design/maquettes/](../design/maquettes/README.md). Ce gu
 
 ```text
 design/maquettes/
-  README.md            tableau des 18 écrans et corrections des versions 1.1 et 1.2
+  README.md            tableau des 18 écrans et corrections des versions 1.1 à 1.3
   manifest.json        la même liste, pour les outils et les agents IA
   tokens.md            couleurs, polices, tailles, coins, ombres
   components/          les composants partagés
@@ -206,9 +206,9 @@ Dans `manifest.json`, la liste `exits` dit où va chaque bouton. Exemple pour l'
 
 Le nombre est le numéro de l'écran d'arrivée. La même liste est dans le tableau du README.
 
-## 7. La version 1.2
+## 7. La version 1.3
 
-Tous les points à confirmer des versions 1.0 et 1.1 sont résolus. Les listes sont dans le [README des maquettes](../design/maquettes/README.md#version-12).
+C'est la version finale. Les maquettes n'ont plus de doute de design ouvert. Les listes sont dans le [README des maquettes](../design/maquettes/README.md#version-13).
 
 Les valeurs à utiliser :
 
@@ -218,9 +218,9 @@ Les valeurs à utiliser :
 | Bouton de danger | `#B42318` |
 | Vert de la TV | Green 700, `#007A2E` |
 | TV | ticket 250 px, guichet 120 px, aucun texte sous 32 px, heures des appels récents comprises |
-| Bloc « Now calling » (planche officielle) | carte blanche sur Green 700 `#007A2E` |
+| Bloc « Now calling » (planche et écran 14) | carte blanche sur navy, sans cadre vert. Étiquette `#00611F`, ticket `#00224F`, guichet `#007A2E` |
 | « Call next » | 112 px de haut sur ordinateur, 96 px sur tablette |
-| Lien secondaire du visiteur, comme « Cancel my ticket » | 48 px de haut au minimum |
+| Liens secondaires du visiteur : « Cancel my ticket », « Not now », « Go to the home page »… | 48 px de haut au minimum |
 | Guichet occupé (écran 05) | bordure en tirets, numéro gris, « In use · <nom> », pas de clic |
 
 L'écran 09 a maintenant deux états d'erreur :

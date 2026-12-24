@@ -1,7 +1,7 @@
 # Tokens de design
 
 Un token est une valeur de design partagée : une couleur, une taille, une marge.
-Version 1.2 des maquettes. Les valeurs viennent du HTML. « à confirmer » veut dire que le choix n'est pas sûr.
+Version 1.3 des maquettes. Les valeurs viennent du HTML. « à confirmer » veut dire que le choix n'est pas sûr.
 
 ## Couleurs principales
 
@@ -68,7 +68,14 @@ Ces couleurs ne sont pas sur la planche officielle. Leur usage est à confirmer.
 | Guichet | 120 px | 120 px |
 | Plus petit texte | 32 px | 32 px, heures des appels récents comprises |
 
-Le bloc « Now calling » de la planche officielle est une carte blanche sur Green 700 `#007A2E`.
+Le bloc « Now calling » est le même sur la planche officielle et dans l'écran 14 :
+
+| Partie | Couleur |
+|---|---|
+| Carte | blanc `#FFFFFF`, sur le fond navy de la TV `#00183A`. Pas de cadre vert |
+| Étiquette « Now calling » | `#00611F` |
+| Numéro du ticket | Navy 900 `#00224F` |
+| Guichet et flèche | Green 700 `#007A2E` |
 
 ## Tailles des boutons et des zones tactiles
 
@@ -77,8 +84,8 @@ Le bloc « Now calling » de la planche officielle est une carte blanche sur Gre
 | Bouton visiteur | 52 px | 52 ou 54 px |
 | Bouton personnel | 44 px | 34 à 52 px |
 | « Call next » | 112 px sur ordinateur, 96 px sur tablette | 112 px et 96 px |
-| Lien secondaire visiteur, comme « Cancel my ticket » | 48 px au minimum | 48 px |
-| Zone tactile sur téléphone | 48 px au minimum | 48 px ou plus |
+| Liens secondaires visiteur : « Cancel my ticket », « Not now », « Go to the home page »… | 48 px au minimum | 48 px ou plus, sauf « Privacy and terms » (écran 01) et « Back » (écran 15), dessinés plus petits. Codez-les avec une zone de 48 px |
+| Zone tactile sur téléphone | 48 px au minimum | même règle |
 | Champ de formulaire | 46 px | 46 px ou plus |
 
 ## Guichet occupé (« In use »)
